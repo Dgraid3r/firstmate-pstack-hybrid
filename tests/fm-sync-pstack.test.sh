@@ -128,6 +128,7 @@ test_relative_repo_path() {
   out=$(cd "$TMP" && bash "$REPO/bin/fm-sync-pstack.sh" --no-install --repo upstream "$FIRST" 2>&1) \
     || fail "a relative --repo path failed: $out"
   assert_contains "$out" "upstream $FIRST" "syncs from a relative --repo path"
+  assert_equals "repo=upstream" "$(head -n 1 "$REPO/skills/.pstack-upstream")" "pin records --repo as typed"
 }
 
 test_bad_ref_fails_clearly() {

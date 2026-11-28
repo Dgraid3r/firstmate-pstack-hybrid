@@ -141,7 +141,11 @@ To change an edit:
 
 1. Sync and commit the result.
 2. Edit the files under `skills/`.
-3. Save `git diff -- skills/...` as a new patch in `patches/pstack/`, numbered after the last one.
+3. Run `git add -N <new files>` on any file you added under `skills/`, because `git diff` leaves untracked files out.
+4. Save `git diff -- skills/...` as a new patch in `patches/pstack/`, numbered after the last one.
+
+Edit `skills/stow`, `skills/poteto-mode/references/claude-code.md` and `skills/poteto-mode/references/plan.md` directly, and never put them in a patch.
+Patches apply before the script copies those paths in, so a patch against one of them stops the sync.
 
 ## Uninstall
 

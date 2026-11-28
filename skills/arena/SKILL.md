@@ -27,7 +27,7 @@ If a candidate produces no output, proceed with N-1 and note the dropout.
 
 ## Phase C: Cross-judge
 
-After all Phase B candidates complete, spawn one readonly judge from the `arena cross-judge pool` line in `~/.claude/pstack-models.md`, by default `claude-opus-5-5-high-fast`, `gemini-4-neon-xhigh`. The judge is never from the parent's vendor, and Fable counts as Claude for that check, so use the first entry from another vendor. An `auto` or `inherit-parent` entry is the parent model. If you do not know the parent's model, use the first real slug and say that the vendor check did not run. If the Task tool rejects a slug, use the nearest valid slug of the same family, then the next such entry, or skip the judge, and say so. While you read in Phase D, the judge scores each candidate, by path label, on each rubric criterion and recommends a base.
+After all Phase B candidates complete, spawn one readonly judge from the `arena cross-judge pool` line in `~/.claude/pstack-models.md`, by default `claude-opus-5-5-high-fast`, `gemini-4-neon-xhigh`. Prefer a different model from the parent's, so use the first entry that names one, else the first entry. The judge is always a separate subagent, never the parent's own run. An `auto` or `inherit-parent` entry is the parent model. If you do not know the parent's model, use the first real slug and say that the model check did not run. If the Task tool rejects a slug, use the nearest valid slug of the same family, then the next entry, or skip the judge, and say so. While you read in Phase D, the judge scores each candidate, by path label, on each rubric criterion and recommends a base.
 
 ## Phase D: Pick a base
 

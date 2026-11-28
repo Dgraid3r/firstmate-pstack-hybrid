@@ -1,0 +1,39 @@
+diff --git a/skills/arena/SKILL.md b/skills/arena/SKILL.md
+index 6d4b613c..647939d8 100644
+--- a/skills/arena/SKILL.md
++++ b/skills/arena/SKILL.md
+@@ -27,7 +27,7 @@ If a candidate produces no output, proceed with N-1 and note the dropout.
+ 
+ ## Phase C: Cross-judge
+ 
+-After all Phase B candidates complete, spawn one readonly judge from the `arena cross-judge pool` line in `~/.claude/pstack-models.md`, by default `claude-opus-5-5-high-fast`, `gemini-4-neon-xhigh`. The judge is never from the parent's vendor, and Fable counts as Claude for that check, so use the first entry from another vendor. An `auto` or `inherit-parent` entry is the parent model. If you do not know the parent's model, use the first real slug and say that the vendor check did not run. If the Task tool rejects a slug, use the nearest valid slug of the same family, then the next such entry, or skip the judge, and say so. While you read in Phase D, the judge scores each candidate, by path label, on each rubric criterion and recommends a base.
++After all Phase B candidates complete, spawn one readonly judge from the `arena cross-judge pool` line in `~/.claude/pstack-models.md`, by default `claude-opus-5-5-high-fast`, `gemini-4-neon-xhigh`. Prefer a different model from the parent's, so use the first entry that names one, else the first entry. The judge is always a separate subagent, never the parent's own run. An `auto` or `inherit-parent` entry is the parent model. If you do not know the parent's model, use the first real slug and say that the model check did not run. If the Task tool rejects a slug, use the nearest valid slug of the same family, then the next entry, or skip the judge, and say so. While you read in Phase D, the judge scores each candidate, by path label, on each rubric criterion and recommends a base.
+ 
+ ## Phase D: Pick a base
+ 
+diff --git a/skills/poteto-mode/SKILL.md b/skills/poteto-mode/SKILL.md
+index b82e2b1d..2cf9c097 100644
+--- a/skills/poteto-mode/SKILL.md
++++ b/skills/poteto-mode/SKILL.md
+@@ -97,7 +97,7 @@ Read the leaf skill in full for any principle you apply. Each entry names when i
+ 
+ **Match the model to the job.** Start from the role's line or default, keep its family, and set the level the job needs. Panel seats keep their listed level. Raise any other role one step, up to xhigh, for the hardest or subtlest work, lower it one step for judgment, and two or more steps for routine work. No role runs above xhigh. Opus 5.5 always runs its `-fast` slug. Verification always runs on the `swarm workers` model, `claude-opus-5-5-high-fast` by default. A Gemini seat runs at `gemini-4-neon-xhigh` unless its line names another level. If the Task tool rejects a slug, never pass it again. Fall back to the role's line or default, then the calling skill's fallback, then the closest valid slug of the same family, then omit `model`. Say so.
+ 
+-You own every subagent's work. Review the diff and write your own summary. A second opinion is the same prompt on another vendor's model.
++You own every subagent's work. Review the diff and write your own summary. A second opinion is the same prompt on a different model.
+ 
+ **Fresh subagents by default.** Give a fix round, a follow-up, a retry, or the next queue item to a fresh subagent with the original brief, every later directive, and the prior agent's report and branch. Resume an existing subagent only when the work needs state that lives in it and is costly to move: its checkout, its uncommitted changes, or a process it still runs.
+ 
+diff --git a/skills/show-me-your-work/SKILL.md b/skills/show-me-your-work/SKILL.md
+index 3bcae622..b435b06b 100644
+--- a/skills/show-me-your-work/SKILL.md
++++ b/skills/show-me-your-work/SKILL.md
+@@ -66,7 +66,7 @@ Correct the log, not the story. The audit never edits or removes a row, even an
+ 
+ ## Cross-model review of the trail
+ 
+-Before handing back, spawn a subagent on another vendor's model than the one that did the work. Self-review is not a substitute. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky. Pick each subagent's reasoning level for the job, per the Subagents section of the **poteto-mode** skill.
++Before handing back, spawn a subagent on a different model than the one that did the work. Self-review is not a substitute. The subagent reads the audit trail and the run's transcript, then flags what the user should pay attention to. Not a redo of the work, a scan for what's suboptimal or risky. Pick each subagent's reasoning level for the job, per the Subagents section of the **poteto-mode** skill.
+ 
+ - Decisions logged with weak or absent evidence.
+ - Verification steps skipped or claimed without proof in the transcript.

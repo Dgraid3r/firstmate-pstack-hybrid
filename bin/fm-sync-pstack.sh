@@ -28,9 +28,12 @@
 #   poteto-mode/references/claude-code.md   the fork's Cursor-to-Claude-Code translation
 #   poteto-mode/references/plan.md          the method agents/fm-planner.md follows
 #
-# Changing a fork edit: sync and commit, edit skills/ to the wanted result, then
-# save `git diff -- skills/...` as a new patch in patches/pstack with the next
-# number (git diff writes the a/skills/... paths that -p1 needs).
+# Changing a fork edit: sync and commit, edit skills/ to the wanted result, run
+# `git add -N` on any new file under skills/ (git diff leaves untracked files
+# out), then save `git diff -- skills/...` as a new patch in patches/pstack with
+# the next number (git diff writes the a/skills/... paths that -p1 needs).
+# Edit PRESERVE paths directly and never put them in a patch: patches apply
+# before the preserve copy.
 #
 # Usage: fm-sync-pstack.sh [--repo URL] [--no-install] [REF]
 #   REF            upstream branch, tag or commit to sync (default: HEAD)
@@ -59,7 +62,8 @@ while [ "$#" -gt 0 ]; do
 done
 
 [ -d "$ROOT/skills" ] || die "no skills/ directory under $ROOT"
-[ ! -e "$REPO" ] || REPO="$(cd "$(dirname "$REPO")" && pwd)/$(basename "$REPO")"
+FETCH_FROM=$REPO
+[ ! -e "$REPO" ] || FETCH_FROM="$(cd "$(dirname "$REPO")" && pwd)/$(basename "$REPO")"
 
 TMP=$(mktemp -d "${TMPDIR:-/tmp}/fm-sync-pstack.XXXXXX")
 trap 'rm -rf "$TMP"' EXIT
@@ -67,7 +71,7 @@ UP="$TMP/upstream"
 STAGE="$TMP/stage"
 
 git init -q "$UP"
-git -C "$UP" fetch -q --depth 1 --filter=blob:none "$REPO" "$REF" 2>"$TMP/fetch.err" \
+git -C "$UP" fetch -q --depth 1 --filter=blob:none "$FETCH_FROM" "$REF" 2>"$TMP/fetch.err" \
   || die "could not fetch '$REF' from $REPO: $(tail -n 1 "$TMP/fetch.err")"
 SHA=$(git -C "$UP" rev-parse FETCH_HEAD)
 
