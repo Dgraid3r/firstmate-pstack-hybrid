@@ -118,6 +118,26 @@ To change a type's model or effort, edit its file under `agents/` in this clone 
 
   The second command makes accidental pushes to upstream impossible.
 
+## Sync with upstream pstack
+
+`skills/` is upstream's `pstack/skills` from [cursor/plugins](https://github.com/cursor/plugins) plus this fork's Claude Code edits, which live as patches in [`patches/pstack/`](../patches/pstack).
+Do not hand-edit upstream skill files, because the next sync overwrites them.
+
+```sh
+bin/fm-sync-pstack.sh            # latest upstream
+bin/fm-sync-pstack.sh <commit>   # a specific upstream commit, tag or branch
+```
+
+The script fetches that commit, applies the patches in name order, and replaces `skills/`.
+It keeps `skills/stow` and `skills/poteto-mode/references/claude-code.md`, which upstream does not have, and records the commit in `skills/.pstack-upstream`.
+It also refreshes the `skills/` entries in `docs/documentation-audiences.json` and runs the installer, so new skills get linked.
+A patch that no longer applies stops the run before `skills/` changes, and names the patch to rework.
+Running it again on the same commit changes nothing.
+Commit the result as one change.
+
+Upstream already marks `how` and `why` as `disable-model-invocation`, so no patch carries that.
+To change an edit, sync, change `skills/`, and write the difference against upstream back into the patch with `git diff`, using `a/skills/...` paths.
+
 ## Uninstall
 
 Delete the skill links in `~/.claude/skills/` and the `fm-*.md` agent files (plus `.pstack-agents.manifest`) in `~/.claude/agents/`.

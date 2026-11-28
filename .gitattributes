@@ -2,3 +2,5 @@
 *.sh text eol=lf
 # The local CI launcher is run by git itself, so a CRLF shebang would break it on Windows.
 docker/ci/git-fm-ci text eol=lf
+# The sync script applies these patches to LF files, so a CRLF checkout would stop them applying.
+patches/pstack/*.patch text eol=lf
