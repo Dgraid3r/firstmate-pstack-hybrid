@@ -129,14 +129,19 @@ bin/fm-sync-pstack.sh <commit>   # a specific upstream commit, tag or branch
 ```
 
 The script fetches that commit, applies the patches in name order, and replaces `skills/`.
-It keeps `skills/stow` and `skills/poteto-mode/references/claude-code.md`, which upstream does not have, and records the commit in `skills/.pstack-upstream`.
+It keeps `skills/stow`, `skills/poteto-mode/references/claude-code.md` and `skills/poteto-mode/references/plan.md`, which upstream does not have, and records the commit in `skills/.pstack-upstream`.
+It makes the files that upstream marks executable executable here, and stages them with that mode so a Windows checkout commits it.
 It also refreshes the `skills/` entries in `docs/documentation-audiences.json` and runs the installer, so new skills get linked.
 A patch that no longer applies stops the run before `skills/` changes, and names the patch to rework.
 Running it again on the same commit changes nothing.
 Commit the result as one change.
 
 Upstream already marks `how` and `why` as `disable-model-invocation`, so no patch carries that.
-To change an edit, sync, change `skills/`, and write the difference against upstream back into the patch with `git diff`, using `a/skills/...` paths.
+To change an edit:
+
+1. Sync and commit the result.
+2. Edit the files under `skills/`.
+3. Save `git diff -- skills/...` as a new patch in `patches/pstack/`, numbered after the last one.
 
 ## Uninstall
 

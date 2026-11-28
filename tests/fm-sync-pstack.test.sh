@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # fm-sync-pstack.test.sh - bin/fm-sync-pstack.sh copies an upstream pstack
 # skills tree over skills/, applies the fork's patches, keeps the preserved
-# entries, records the upstream commit, and converges on a re-run. Runs against
-# a local fixture upstream and a throwaway repo layout, so there is no network
-# access and the real skills/ is never touched.
+# entries and upstream's executable bits, records the upstream commit, and
+# converges on a re-run. Runs against a local fixture upstream and a throwaway
+# repo layout, so there is no network access and the real skills/ is never
+# touched.
 set -eu
 # shellcheck source=tests/lib.sh
 . "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
@@ -18,7 +19,10 @@ mkdir -p "$UP/pstack/skills/alpha" "$UP/pstack/skills/poteto-mode/references"
 printf '{\n  "version": "1.2.3"\n}\n' > "$UP/pstack/plugin.json"
 printf '# Alpha\n\nAlpha body.\n' > "$UP/pstack/skills/alpha/SKILL.md"
 printf 'upstream reference\n' > "$UP/pstack/skills/poteto-mode/references/claude-code.md"
+printf '#!/bin/sh\n' > "$UP/pstack/skills/alpha/run.sh"
+chmod +x "$UP/pstack/skills/alpha/run.sh"
 git -C "$UP" add -A
+git -C "$UP" update-index --chmod=+x pstack/skills/alpha/run.sh
 git -C "$UP" commit -q -m one
 FIRST=$(git -C "$UP" rev-parse HEAD)
 mkdir -p "$UP/pstack/skills/beta"
@@ -33,6 +37,9 @@ cp "$ROOT/bin/fm-sync-pstack.sh" "$REPO/bin/"
 printf 'stow is ours\n' > "$REPO/skills/stow/SKILL.md"
 printf 'gone upstream\n' > "$REPO/skills/old-skill/SKILL.md"
 printf 'fork reference\n' > "$REPO/skills/poteto-mode/references/claude-code.md"
+printf 'fork plan\n' > "$REPO/skills/poteto-mode/references/plan.md"
+git init -q "$REPO"
+git -C "$REPO" config core.filemode false
 cat > "$REPO/docs/documentation-audiences.json" <<'EOF'
 {
   "files": [
@@ -77,6 +84,8 @@ test_sync_applies_patches_and_preserves() {
   assert_contains "$(cat "$REPO/skills/alpha/SKILL.md")" "Fork banner." "patch applied"
   assert_equals "stow is ours" "$(cat "$REPO/skills/stow/SKILL.md")" "stow preserved"
   assert_equals "fork reference" "$(cat "$REPO/skills/poteto-mode/references/claude-code.md")" "claude-code.md preserved"
+  assert_equals "fork plan" "$(cat "$REPO/skills/poteto-mode/references/plan.md")" "plan.md preserved"
+  assert_contains "$(git -C "$REPO" ls-files -s skills/alpha/run.sh)" "100755 " "upstream executable bit staged"
   assert_absent "$REPO/skills/old-skill" "skill removed upstream is dropped"
   assert_absent "$REPO/skills/beta" "pinned ref excludes the later skill"
   assert_contains "$(cat "$REPO/skills/.pstack-upstream")" "commit=$FIRST" "upstream commit recorded"
@@ -114,6 +123,13 @@ test_failing_patch_leaves_skills_untouched() {
   rm -f "$REPO/patches/pstack/0002-stale.patch"
 }
 
+test_relative_repo_path() {
+  local out
+  out=$(cd "$TMP" && bash "$REPO/bin/fm-sync-pstack.sh" --no-install --repo upstream "$FIRST" 2>&1) \
+    || fail "a relative --repo path failed: $out"
+  assert_contains "$out" "upstream $FIRST" "syncs from a relative --repo path"
+}
+
 test_bad_ref_fails_clearly() {
   local out
   if out=$(sync no-such-ref); then fail "an unknown REF must fail"; fi
@@ -123,5 +139,6 @@ test_bad_ref_fails_clearly() {
 test_sync_applies_patches_and_preserves
 test_rerun_is_idempotent_and_unpinned_takes_latest
 test_failing_patch_leaves_skills_untouched
+test_relative_repo_path
 test_bad_ref_fails_clearly
 pass "fm-sync-pstack: sync, preserve, idempotence and failure handling"

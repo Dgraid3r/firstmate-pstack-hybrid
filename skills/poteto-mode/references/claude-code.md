@@ -10,7 +10,7 @@ pstack was written for Cursor. This file is the single translation from Cursor t
 | `subagent_type: "poteto-agent"`, `generalPurpose` | `general-purpose`. Use `fork` when the delegate needs this conversation's context |
 | `readonly` agent mode | `Explore` for read-only search. Use `general-purpose` when the delegate must run commands |
 | `run_in_background: true` | Same parameter on `Agent` and `Bash` |
-| Model slugs (`grok-*`, `gpt-*`, `claude-*-thinking-*`) | The `Agent` tool's `model` values: `haiku`, `sonnet`, `opus`, `fable`. Per-role choices come from `~/.claude/pstack-models.md` (see `setup-pstack`) |
+| Model slugs (`claude-opus-5-5-*-fast`, `claude-fable-5-2-*`, `gemini-4-neon-*`, `grok-*`, `gpt-*`, `claude-*-thinking-*`) | The `Agent` tool's `model` values: `haiku`, `sonnet`, `opus`, `fable`. Per-role choices come from `~/.claude/pstack-models.md` (see `setup-pstack`) |
 | `AskQuestion` | `AskUserQuestion` |
 | Cloud agents | `Agent` with `isolation: "remote"` where available. Otherwise run locally |
 
@@ -18,11 +18,10 @@ pstack was written for Cursor. This file is the single translation from Cursor t
 
 Use these when `~/.claude/pstack-models.md` has no line for a role.
 
-- Code delegates (feature, refactoring, swarm workers, explorers, investigators) use `sonnet`.
-- Bug fixes, perf work, hillclimbs and reflect tooling use `opus`.
-- Judgment, prose, synthesis and explainers use `opus`.
-- The hardest tasks (cross-cutting design, subtle concurrency or algorithms) use `fable`.
-- Panels (how critics, arena runners and cross-judge pool, architect runners, interrogate reviewers) use `fable, opus, sonnet`.
+- Code delegates (feature, refactoring, swarm workers, explorers) use `sonnet`.
+- Bug fixes, perf work and hillclimbs use `opus`.
+- Judgment, prose and synthesis use `opus`.
+- Panels (arena runners and cross-judge pool, interrogate reviewers) use `fable, opus, sonnet`.
 
 Every panel member is a Claude model. Treat panel agreement as a weaker signal than it is in the cross-vendor original.
 

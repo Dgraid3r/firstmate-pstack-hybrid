@@ -32,6 +32,7 @@ Overwrite `~/.claude/pstack-models.md` with one line per role, using the labels 
 ```
 # pstack model configuration. One line per role. Delete a line to fall back to the skill default.
 # `inherit-parent` as a value: the role runs on the parent session's model (omit the Agent `model`). Alias entries in a panel list still count toward its fan-out.
+# defaults: 3
 feature, refactoring: sonnet
 bug-fix: opus
 perf-issue: opus

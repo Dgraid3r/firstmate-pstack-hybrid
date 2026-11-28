@@ -855,6 +855,10 @@
       "audience": "public-product"
     },
     {
+      "path": "skills/poteto-mode/references/plan.md",
+      "audience": "public-product"
+    },
+    {
       "path": "skills/poteto-mode/worker.md",
       "audience": "public-product"
     },
