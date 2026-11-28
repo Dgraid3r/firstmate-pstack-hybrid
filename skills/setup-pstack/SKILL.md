@@ -15,11 +15,11 @@ The `Agent` tool's `model` parameter accepts `haiku`, `sonnet`, `opus` and `fabl
 
 ### 2. Load current state
 
-If `~/.claude/pstack-models.md` exists, read it and treat its values as the current choices. Otherwise start from the defaults in `poteto-mode/references/claude-code.md`.
+If `~/.claude/pstack-models.md` exists, read it and treat its values as the current choices. Otherwise start from the defaults in `poteto-mode/references/claude-code.md`. A line whose role is not in step 5 is from a retired role. Drop it and tell the user.
 
 ### 3. Map and confirm
 
-Show every role with its current model. Ask whether to accept as-is or change specific roles, offering the four models plus `inherit-parent`. Prefer `AskUserQuestion` over free text. For panel roles (how critics, arena runners, architect runners, interrogate reviewers) the value is a list, and one subagent runs per entry, so the list length sets the count. `arena cross-judge pool` is also a list, and Arena picks one value from it that differs from the parent's model when possible. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
+Show every role with its current model. Ask whether to accept as-is or change specific roles, offering the four models plus `inherit-parent`. Prefer `AskUserQuestion` over free text. For panel roles (arena runners, interrogate reviewers) the value is a list, and one subagent runs per entry, so the list length sets the count. `arena cross-judge pool` is also a list, and Arena picks one value from it that differs from the parent's model when possible. `swarm workers` is the default model for every worker unless a race or comparison assigns another model per arm.
 
 ### 4. Validate
 
@@ -37,18 +37,9 @@ bug-fix: opus
 perf-issue: opus
 hillclimb: opus
 judgment and prose: opus
-hardest tasks: fable
-how explorer: sonnet
-how explainer: opus
-how critics: fable, opus, sonnet
-why investigators: sonnet
-why synthesizer: opus
-reflect tooling: opus
-reflect judgment, divergent, synthesizer: opus
 arena runners: fable, opus, sonnet
 arena cross-judge pool: fable, opus, sonnet
 swarm workers: sonnet
-architect runners: fable, opus, sonnet
 interrogate reviewers: fable, opus, sonnet
 ```
 
@@ -58,4 +49,8 @@ Tell the user the rule was written and that it applies to new sessions. Re-runni
 
 ### 7. Offer a verification skill (optional)
 
-Check whether the project has a way to drive the real app for proof (a `verify-*` skill, or an existing harness). If not, offer once: "want a project-local verification skill, so agents can drive the app the way a user does and prove changes work? I can generate one with /create-verification-skill." On yes, invoke `/create-verification-skill` (resolves wherever pstack is installed — workspace, user, or plugin). On no, move on without pushing.
+Check whether the project has a way to drive the real app for proof (a `verify-*` skill, or an existing harness). If not, offer once: "want a project-local verification skill, so agents can drive the app the way a user does and prove changes work? I can generate one with /create-verification-skill." On yes, invoke `/create-verification-skill` (resolves wherever pstack is installed: workspace, user, or plugin). On no, move on without pushing.
+
+### 8. Offer a formal verification skill (optional)
+
+Check whether the project already has a formal verification skill (a project skill that runs a model checker, a proof, or another verifier against the code). If not, offer once: "want a formal verification skill, so agents can prove a key property of your code holds in every case in scope, not only the cases tests reach? I can generate one with /create-formal-verification-skill." On yes, invoke `/create-formal-verification-skill` (resolves wherever pstack is installed: workspace, user, or plugin). On no, move on without pushing.

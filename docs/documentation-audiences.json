@@ -655,71 +655,7 @@
       "audience": "operator-current"
     },
     {
-      "path": "skills/stow/SKILL.md",
-      "audience": "public-product"
-    },
-    {
-      "path": "tests/captures/no-mistakes-v1.70.1/README.md",
-      "audience": "maintainer-verification"
-    },
-    {
-      "path": "tests/captures/kimi-code-2.3.0/README.md",
-      "audience": "maintainer-verification"
-    },
-    {
-      "path": ".agents/skills/agent-skill-trigger-index/SKILL.md",
-      "audience": "agent-runtime"
-    },
-    {
-      "path": ".agents/skills/away-quiet-supervision/SKILL.md",
-      "audience": "agent-runtime"
-    },
-    {
-      "path": ".agents/skills/lavish-url/SKILL.md",
-      "audience": "agent-runtime"
-    },
-    {
-      "path": ".agents/skills/operational-home-layout/SKILL.md",
-      "audience": "agent-runtime"
-    },
-    {
-      "path": ".agents/skills/scout-completion/SKILL.md",
-      "audience": "agent-runtime"
-    },
-    {
-      "path": ".agents/skills/session-start-recovery/SKILL.md",
-      "audience": "agent-runtime"
-    },
-    {
-      "path": ".agents/skills/ship-landing/SKILL.md",
-      "audience": "agent-runtime"
-    },
-    {
-      "path": ".agents/skills/validation-supervision/SKILL.md",
-      "audience": "agent-runtime"
-    },
-    {
-      "path": "docs/local-ci.md",
-      "audience": "maintainer-architecture"
-    },
-    {
-      "path": "docs/pstack-hybrid.md",
-      "audience": "operator-current"
-    },
-    {
       "path": "skills/architect/SKILL.md",
-      "audience": "public-product"
-    },
-    {
-      "path": "skills/architect/references/design-red-flags.md",
-      "audience": "public-product"
-    },
-    {
-      "path": "skills/architect/references/rationale-template.md",
-      "audience": "public-product"
-    },
-    {
-      "path": "skills/architect/references/runner-prompt.md",
       "audience": "public-product"
     },
     {
@@ -731,11 +667,23 @@
       "audience": "public-product"
     },
     {
+      "path": "skills/benchmark-checklist/SKILL.md",
+      "audience": "public-product"
+    },
+    {
       "path": "skills/blast-radius/SKILL.md",
       "audience": "public-product"
     },
     {
       "path": "skills/bro/SKILL.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/correct/SKILL.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/create-formal-verification-skill/SKILL.md",
       "audience": "public-product"
     },
     {
@@ -763,19 +711,7 @@
       "audience": "public-product"
     },
     {
-      "path": "skills/how/references/critic-prompt.md",
-      "audience": "public-product"
-    },
-    {
-      "path": "skills/how/references/critique-rubric.md",
-      "audience": "public-product"
-    },
-    {
-      "path": "skills/how/references/explainer-prompt.md",
-      "audience": "public-product"
-    },
-    {
-      "path": "skills/how/references/explorer-prompt.md",
+      "path": "skills/in-your-own-words/SKILL.md",
       "audience": "public-product"
     },
     {
@@ -783,19 +719,15 @@
       "audience": "public-product"
     },
     {
-      "path": "skills/interrogate/references/code-quality-review.md",
+      "path": "skills/ketchup-video/SKILL.md",
       "audience": "public-product"
     },
     {
-      "path": "skills/interrogate/references/lead-judgment.md",
+      "path": "skills/ketchup/SKILL.md",
       "audience": "public-product"
     },
     {
-      "path": "skills/interrogate/references/reviewer-prompt.md",
-      "audience": "public-product"
-    },
-    {
-      "path": "skills/interrogate/references/rubric.md",
+      "path": "skills/maintain-formal-verification-skill/SKILL.md",
       "audience": "public-product"
     },
     {
@@ -803,7 +735,23 @@
       "audience": "public-product"
     },
     {
+      "path": "skills/make-bot-ui/SKILL.md",
+      "audience": "public-product"
+    },
+    {
       "path": "skills/no-comments/SKILL.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/poteto-help/SKILL.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/poteto-help/references/prompting.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/poteto-help/references/recipes.md",
       "audience": "public-product"
     },
     {
@@ -859,10 +807,6 @@
       "audience": "public-product"
     },
     {
-      "path": "skills/poteto-mode/playbooks/orchestrate.md",
-      "audience": "public-product"
-    },
-    {
       "path": "skills/poteto-mode/playbooks/pause-safely.md",
       "audience": "public-product"
     },
@@ -911,7 +855,11 @@
       "audience": "public-product"
     },
     {
-      "path": "skills/poteto-mode/references/plan.md",
+      "path": "skills/poteto-mode/worker.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/principle-attack-the-premise/SKILL.md",
       "audience": "public-product"
     },
     {
@@ -932,6 +880,10 @@
     },
     {
       "path": "skills/principle-experience-first/SKILL.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/principle-explain-the-number/SKILL.md",
       "audience": "public-product"
     },
     {
@@ -995,6 +947,10 @@
       "audience": "public-product"
     },
     {
+      "path": "skills/principle-test-behavior-not-implementation/SKILL.md",
+      "audience": "public-product"
+    },
+    {
       "path": "skills/principle-type-system-discipline/SKILL.md",
       "audience": "public-product"
     },
@@ -1007,19 +963,7 @@
       "audience": "public-product"
     },
     {
-      "path": "skills/reflect/references/divergent-reviewer.md",
-      "audience": "public-product"
-    },
-    {
-      "path": "skills/reflect/references/judgment-reviewer.md",
-      "audience": "public-product"
-    },
-    {
-      "path": "skills/reflect/references/synthesizer.md",
-      "audience": "public-product"
-    },
-    {
-      "path": "skills/reflect/references/tooling-reviewer.md",
+      "path": "skills/reframe/SKILL.md",
       "audience": "public-product"
     },
     {
@@ -1027,7 +971,155 @@
       "audience": "public-product"
     },
     {
+      "path": "skills/sharpen/SKILL.md",
+      "audience": "public-product"
+    },
+    {
       "path": "skills/show-me-your-work/SKILL.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/SKILL.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/references/render.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/Counter/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/CounterAction/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/CounterDeadlock/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/CounterFan/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/CounterGuard/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/CounterInitPast/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/CounterInitPastHolds/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/CounterInstance/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/CounterJump/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/CounterLoop/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/CounterOrder/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/CounterRules/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/CounterStart/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/CounterStop/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/CounterTie/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/CounterTieInGraph/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/CounterView/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/DieHard/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/FirstRule/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/HiddenClock/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/Login/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/LoginGuarded/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/LoginParallel/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/MediaPlayer/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/MediaPlayerFixed/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/MediaPlayerProps/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/PickWorker/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/Shadow/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/SpacedNames/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/TwoPhase/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/TwoPhaseFixed/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/TypeGuard/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/statechart/scripts/test/corpus/UserNoDeadlock/report.md",
+      "audience": "public-product"
+    },
+    {
+      "path": "skills/stow/SKILL.md",
       "audience": "public-product"
     },
     {
@@ -1063,52 +1155,52 @@
       "audience": "public-product"
     },
     {
-      "path": "skills/why/references/epistemics.md",
-      "audience": "public-product"
+      "path": "tests/captures/no-mistakes-v1.70.1/README.md",
+      "audience": "maintainer-verification"
     },
     {
-      "path": "skills/why/references/investigator-prompt.md",
-      "audience": "public-product"
+      "path": "tests/captures/kimi-code-2.3.0/README.md",
+      "audience": "maintainer-verification"
     },
     {
-      "path": "skills/why/references/source-playbook.md",
-      "audience": "public-product"
+      "path": ".agents/skills/agent-skill-trigger-index/SKILL.md",
+      "audience": "agent-runtime"
     },
     {
-      "path": "skills/why/references/sources/code-archaeology.md",
-      "audience": "public-product"
+      "path": ".agents/skills/away-quiet-supervision/SKILL.md",
+      "audience": "agent-runtime"
     },
     {
-      "path": "skills/why/references/sources/databricks.md",
-      "audience": "public-product"
+      "path": ".agents/skills/lavish-url/SKILL.md",
+      "audience": "agent-runtime"
     },
     {
-      "path": "skills/why/references/sources/datadog.md",
-      "audience": "public-product"
+      "path": ".agents/skills/operational-home-layout/SKILL.md",
+      "audience": "agent-runtime"
     },
     {
-      "path": "skills/why/references/sources/incident-postmortem.md",
-      "audience": "public-product"
+      "path": ".agents/skills/scout-completion/SKILL.md",
+      "audience": "agent-runtime"
     },
     {
-      "path": "skills/why/references/sources/linear.md",
-      "audience": "public-product"
+      "path": ".agents/skills/session-start-recovery/SKILL.md",
+      "audience": "agent-runtime"
     },
     {
-      "path": "skills/why/references/sources/notion.md",
-      "audience": "public-product"
+      "path": ".agents/skills/ship-landing/SKILL.md",
+      "audience": "agent-runtime"
     },
     {
-      "path": "skills/why/references/sources/sentry.md",
-      "audience": "public-product"
+      "path": ".agents/skills/validation-supervision/SKILL.md",
+      "audience": "agent-runtime"
     },
     {
-      "path": "skills/why/references/sources/slack.md",
-      "audience": "public-product"
+      "path": "docs/local-ci.md",
+      "audience": "maintainer-architecture"
     },
     {
-      "path": "skills/why/references/synthesizer-prompt.md",
-      "audience": "public-product"
+      "path": "docs/pstack-hybrid.md",
+      "audience": "operator-current"
     },
     {
       "path": "agents/fm-builder.md",
