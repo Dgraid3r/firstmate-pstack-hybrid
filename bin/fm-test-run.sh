@@ -1625,6 +1625,13 @@ families_for_changed_path() {
       # The sync test applies the patch format against a local fixture upstream.
       printf '%s\n' "__script__:fm-sync-pstack.test.sh"
       ;;
+    skills/*)
+      # A pstack sync rewrites these; the installer links them and the audience
+      # check scans their links.
+      printf '%s\n' "__script__:fm-sync-pstack.test.sh"
+      printf '%s\n' "__script__:fm-install-skills.test.sh"
+      printf '%s\n' "__script__:fm-documentation-audiences.test.sh"
+      ;;
     .github/workflows/ci.yml|.no-mistakes.yaml)
       printf '%s\n' pure-contract-unit
       printf '%s\n' real-herdr-gated
