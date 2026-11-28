@@ -25,6 +25,7 @@ git -C "$UP" add -A
 git -C "$UP" update-index --chmod=+x pstack/skills/alpha/run.sh
 git -C "$UP" commit -q -m one
 FIRST=$(git -C "$UP" rev-parse HEAD)
+git -C "$UP" tag -a v1 -m v1
 mkdir -p "$UP/pstack/skills/beta"
 printf '# Beta\n' > "$UP/pstack/skills/beta/SKILL.md"
 git -C "$UP" add -A
@@ -131,6 +132,13 @@ test_relative_repo_path() {
   assert_equals "repo=upstream" "$(head -n 1 "$REPO/skills/.pstack-upstream")" "pin records --repo as typed"
 }
 
+test_annotated_tag_records_commit() {
+  local out
+  out=$(sync v1) || fail "syncing an annotated tag failed: $out"
+  assert_contains "$out" "upstream $FIRST" "reports the tagged commit"
+  assert_contains "$(cat "$REPO/skills/.pstack-upstream")" "commit=$FIRST" "pin records the tagged commit"
+}
+
 test_bad_ref_fails_clearly() {
   local out
   if out=$(sync no-such-ref); then fail "an unknown REF must fail"; fi
@@ -141,5 +149,6 @@ test_sync_applies_patches_and_preserves
 test_rerun_is_idempotent_and_unpinned_takes_latest
 test_failing_patch_leaves_skills_untouched
 test_relative_repo_path
+test_annotated_tag_records_commit
 test_bad_ref_fails_clearly
 pass "fm-sync-pstack: sync, preserve, idempotence and failure handling"

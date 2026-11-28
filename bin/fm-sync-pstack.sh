@@ -73,7 +73,7 @@ STAGE="$TMP/stage"
 git init -q "$UP"
 git -C "$UP" fetch -q --depth 1 --filter=blob:none "$FETCH_FROM" "$REF" 2>"$TMP/fetch.err" \
   || die "could not fetch '$REF' from $REPO: $(tail -n 1 "$TMP/fetch.err")"
-SHA=$(git -C "$UP" rev-parse FETCH_HEAD)
+SHA=$(git -C "$UP" rev-parse 'FETCH_HEAD^{commit}')
 
 git -C "$UP" config core.autocrlf false
 git init -q "$STAGE"
