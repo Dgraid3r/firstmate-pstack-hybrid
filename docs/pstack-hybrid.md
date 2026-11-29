@@ -103,7 +103,7 @@ They are for your own Claude Code sessions outside firstmate, where you can ask 
 | `fm-builder` | sonnet, medium | Builds one routine chunk with poteto-mode's playbooks in a light form. |
 | `fm-safety` | opus, high | Builds a safety-critical or security-sensitive chunk, with extra verification. |
 
-To change a type's model or effort, edit its file under `agents/` in this clone and re-run the installer, which refreshes Windows copies.
+To change a type's model or effort, edit its file under `agents/` in this clone and re-run the installer, which refreshes agent copies.
 `/setup-pstack` still sets poteto-mode's own per-role models, which is separate from these types.
 
 ## Update
@@ -112,7 +112,9 @@ To change a type's model or effort, edit its file under `agents/` in this clone 
   Skills installed with `--copy` do not change until you re-run `bin/fm-install-skills.sh --copy` after each landing or pull, which overwrites the copies to match this clone, edits included.
   The installer puts a `.pstack-installed` file in each copy it makes and records the copy's name in `~/.claude/skills/.pstack-skills.manifest`.
   A directory without both is a conflict, including one that replaced a copy.
-- Run `bin/fm-install-skills.sh` again after a pull that adds new skills or agent types, or that adds or changes `templates/brief-include.pstack.md` or `docs/examples/crew-dispatch.pstack.json`. On a copy install, add `--copy` to this and every other installer run, or new skills are installed as links, and on macOS and Linux identical agent copies are replaced with symlinks. On Windows it also refreshes agent copies that a pull made stale, but never overwrites a file you edited.
+- Run `bin/fm-install-skills.sh` again after a pull that adds new skills or agent types, or that adds or changes `templates/brief-include.pstack.md` or `docs/examples/crew-dispatch.pstack.json`.
+  On a copy install, add `--copy` to this and every other installer run, or new skills are installed as links, and on macOS and Linux identical agent copies are replaced with symlinks.
+  On Windows, and with `--copy` on any platform, it also refreshes agent copies that a pull made stale, but never overwrites an agent file you edited.
   The installer does not remove an `fm-mechanic.md` left in `~/.claude/agents/` by an earlier install; that type is gone, so delete the file.
 - `config/brief-include.md` and `config/crew-dispatch.json` are not refreshed like an agent copy. After a template changes, even an unedited older file is a conflict and the run exits 1. In the primary home, `--force` backs it up and installs the new text, and also replaces any other conflicting skill or agent file. It also replaces an edited `config/crew-dispatch.json`, moving it to `config/.pstack-backup-<time>/`, so re-apply custom tiers from there. To refresh only one config file, rename that file and run the installer without `--force`. For each secondmate home, refresh only the brief include: rename its old `config/brief-include.md`, then run the installer as in Install step 2, without `--force`.
 - To take upstream firstmate changes:
