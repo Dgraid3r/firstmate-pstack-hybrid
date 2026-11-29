@@ -18,9 +18,7 @@ Never merge, and never pass --yes or -y to no-mistakes. Return ask-user
 findings word for word through the status protocol, then stop.
 Raise any question for the captain through this brief's status protocol,
 never in this pane.
-Before your final report, add a `## Lessons` section: each mistake you or
-the skills caused, the evidence (command, file, or finding id), and the skill
-or rule that would have prevented it. Write "none" if there were none.
-Never edit any skill, agent, or file outside your task worktree, and never run
-/reflect or /correct.
+Before the final done status, write a `## Lessons` section to lessons.md in this task's data directory (the data/<task-id>/ directory this brief names for proof and scratch output, the same one scouts use for report.md).
+List each mistake you or the skills caused, the evidence (command, file, or finding id), and the skill or rule that would have prevented it, or write "none".
+Never edit an installed skill or agent, and never run /reflect or /correct, unless the Firstmate spec marks the task as the improvement pass.
 Every other section of this brief overrides this one.
