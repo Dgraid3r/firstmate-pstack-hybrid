@@ -1,0 +1,25 @@
+diff --git a/skills/typescript-best-practices/SKILL.md b/skills/typescript-best-practices/SKILL.md
+index e1e5aa7c..33ebef76 100644
+--- a/skills/typescript-best-practices/SKILL.md
++++ b/skills/typescript-best-practices/SKILL.md
+@@ -2,7 +2,6 @@
+ name: typescript-best-practices
+ description: TypeScript best practices. Use when reading or editing any .ts or .tsx file.
+ paths: ["**/*.ts", "**/*.tsx"]
+-disable-model-invocation: true
+ ---
+ 
+ # TypeScript best practices
+diff --git a/skills/unslop/SKILL.md b/skills/unslop/SKILL.md
+index 583fe484..b2d09099 100644
+--- a/skills/unslop/SKILL.md
++++ b/skills/unslop/SKILL.md
+@@ -1,7 +1,6 @@
+ ---
+ name: unslop
+-description: Cut AI tells from any writing.
+-disable-model-invocation: true
++description: Cut AI tells from any writing. Must always apply.
+ ---
+ 
+ # Unslop

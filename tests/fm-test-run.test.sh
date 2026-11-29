@@ -521,6 +521,33 @@ test_changed_installer_input_selects_installer_suite() {
   pass "changed installer inputs select the installer suite"
 }
 
+# A pstack sync rewrites skills/, which the installer links and the audience
+# check scans, so a sync-only commit must select tests instead of failing closed.
+test_changed_synced_skill_selects_its_suites() {
+  local tmp repo listed suite
+  tmp=$(mktemp -d "${TMPDIR:-/tmp}/fm-test-run-changed-skills.XXXXXX")
+  repo="$tmp/repo"
+  init_changed_fixture_repo "$repo"
+  mkdir -p "$repo/skills/demo"
+  for suite in fm-sync-pstack fm-install-skills fm-documentation-audiences; do
+    printf '#!/usr/bin/env bash\n' >"$repo/tests/$suite.test.sh"
+    chmod +x "$repo/tests/$suite.test.sh"
+  done
+  printf 'skill\n' >"$repo/skills/demo/SKILL.md"
+  git -C "$repo" add .
+  git -C "$repo" -c user.name=test -c user.email=test@example.invalid commit -qm skills
+
+  printf '\n' >>"$repo/skills/demo/SKILL.md"
+  listed=$(cd "$repo" && bin/fm-test-run.sh --list --changed --base HEAD) \
+    || fail "a changed synced skill file must map to a test"
+  for suite in fm-sync-pstack fm-install-skills fm-documentation-audiences; do
+    assert_contains "$listed" "tests/$suite.test.sh" "a synced skill file selects $suite"
+  done
+
+  rm -rf "$tmp"
+  pass "changed synced skill files select the sync, installer and audience suites"
+}
+
 # Exercise begin/end markers from real fixture processes to prove the automatic
 # changed-suite default and its explicit serial override.
 test_changed_uses_bounded_automatic_concurrency() {
@@ -2077,6 +2104,7 @@ test_changed_remote_inheritance_selects_generation_contract
 test_changed_dependency_selection_and_unmapped_failure
 test_changed_bin_reference_selects_per_script_not_per_family
 test_changed_installer_input_selects_installer_suite
+test_changed_synced_skill_selects_its_suites
 test_changed_uses_bounded_automatic_concurrency
 test_windows_posix_mode_emulation_does_not_fail_parallel_runs
 test_script_list_uses_bounded_automatic_concurrency

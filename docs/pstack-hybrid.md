@@ -62,7 +62,7 @@ New Claude Code sessions pick up the skills. A session that was already open nee
 
 - In any Claude Code session, type `/poteto-mode` to work in that style. It never turns itself on.
 - Inside firstmate, a home whose `config/brief-include.md` holds the pstack template tells every ship and scout worker to follow the matching poteto-mode playbook whenever the skill is installed. The worker's delivery rules from firstmate still win, so no-mistakes or the PR path owns review and merging.
-- [`skills/poteto-mode/references/claude-code.md`](../skills/poteto-mode/references/claude-code.md) translates every Cursor-specific part of pstack to Claude Code. That covers subagents, models, missing Cursor skills, delivery without Graphite, and which playbooks firstmate workers use.
+- [`skills/poteto-mode/references/claude-code.md`](../skills/poteto-mode/references/claude-code.md) is the Cursor-to-Claude-Code translation for pstack. It covers subagents, models, missing Cursor skills, delivery without Graphite, and which playbooks firstmate workers use.
 
 ## Worker types
 
@@ -117,6 +117,35 @@ To change a type's model or effort, edit its file under `agents/` in this clone 
   ```
 
   The second command makes accidental pushes to upstream impossible.
+
+## Sync with upstream pstack
+
+`skills/` is upstream's `pstack/skills` from [cursor/plugins](https://github.com/cursor/plugins) plus this fork's Claude Code edits, which live as patches in [`patches/pstack/`](../patches/pstack).
+Do not hand-edit upstream skill files, because the next sync overwrites them.
+
+```sh
+bin/fm-sync-pstack.sh            # latest upstream
+bin/fm-sync-pstack.sh <commit>   # a specific upstream commit, tag or branch
+```
+
+The script fetches that commit, applies the patches in name order, and replaces `skills/`.
+It keeps `skills/stow`, `skills/poteto-mode/references/claude-code.md` and `skills/poteto-mode/references/plan.md`, which upstream does not have, and records the commit in `skills/.pstack-upstream`.
+It makes the files that upstream marks executable executable here, and stages them with that mode so a Windows checkout commits it.
+It also refreshes the `skills/` entries in `docs/documentation-audiences.json` and runs the installer, so new skills get linked.
+A patch that no longer applies stops the run before `skills/` changes, and names the patch to rework.
+Running it again on the same commit changes nothing.
+Commit the result as one change.
+
+Upstream already marks `how` and `why` as `disable-model-invocation`, so no patch carries that.
+To change an edit:
+
+1. Sync and commit the result.
+2. Edit the files under `skills/`.
+3. Run `git add -N <new files>` on any file you added under `skills/`, because `git diff` leaves untracked files out.
+4. Save `git diff -- skills/...` as a new patch in `patches/pstack/`, numbered after the last one.
+
+Edit `skills/stow`, `skills/poteto-mode/references/claude-code.md` and `skills/poteto-mode/references/plan.md` directly, and never put them in a patch.
+Patches apply before the script copies those paths in, so a patch against one of them stops the sync.
 
 ## Uninstall
 
