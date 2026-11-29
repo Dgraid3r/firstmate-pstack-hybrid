@@ -1,0 +1,21 @@
+1..18
+ok - the dispatch template is copied, never overwritten, and --force backs it up
+ok - the brief include is copied, never overwritten, and --force backs it up
+ok - installs agent types and re-running is a no-op
+ok - --dry-run previews without installing
+ok - a foreign file is a conflict and --force backs it up
+ok - an identical pre-existing file counts as installed
+ok - a stale copy refreshes and a user-edited copy is a conflict
+ok - --copy installs a skill as a copy that keeps exec bits
+ok - without --copy skills are still links
+ok - a link becomes a copy and the source skill is intact
+ok - an edited installed copy is overwritten on --copy and untouched otherwise
+ok - a directory the script did not install is a conflict and --force backs it up
+ok - --copy refreshes drift in modes and non-regular entries
+ok - a directory that replaced an installed copy is a conflict
+ok - the skill manifest drops names found as links or missing
+ok - --copy switches agent links to copies and leaves the sources intact
+ok - an interrupted copy is refreshed by the next --copy run
+ok - --dry-run reports skill copy actions and changes nothing
+FM_TEST_COMPLETE
+exit 0

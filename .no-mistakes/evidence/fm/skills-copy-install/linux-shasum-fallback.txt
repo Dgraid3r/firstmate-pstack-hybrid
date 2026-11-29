@@ -1,0 +1,16 @@
+sha256sum on PATH: none; shasum: /tmp/sb/path/shasum
+$ --copy -> exit 0
+copied 60, already current 0, conflicts 0, into /tmp/sb/dest
+agents: installed 3, already installed 0, conflicts 0, into /tmp/sb/agents
+  PASS: fresh copy exit 0
+$ --copy -> exit 0
+copied 0, already current 60, conflicts 0, into /tmp/sb/dest
+agents: installed 0, already installed 3, conflicts 0, into /tmp/sb/agents
+  PASS: no-op
+$ --copy -> exit 0
+refresh  bro (installed copy overwritten to match the source)
+copied 1, already current 59, conflicts 0, into /tmp/sb/dest
+agents: installed 0, already installed 3, conflicts 0, into /tmp/sb/agents
+  PASS: edit refreshed
+  PASS: content restored
+FAILS=0

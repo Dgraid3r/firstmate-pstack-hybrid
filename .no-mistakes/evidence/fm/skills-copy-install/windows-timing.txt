@@ -1,0 +1,4 @@
+base installer, default re-run over 60 junctions                103.6s
+new installer,  default re-run over 60 junctions                122.3s
+tree_hash x2 over all 60 skills (hashing share of a no-op)      112.6s
+(no-op --copy re-run measured in the main transcript, section S4: 204s)

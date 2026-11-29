@@ -1,0 +1,223 @@
+host: Linux 6.18.58.1-microsoft-standard-WSL2, bash 5.2.21(1)-release
+
+=== L1 default install: symlinks for skills and agents ===
+$ fm-install-skills.sh --dest D --agents-dest A    -> exit 0
+    link     architect
+    link     arena
+    linked 60, already linked 0, copies left as is 0, conflicts 0, into /tmp/sb/dest
+    link     agent fm-builder.md
+    link     agent fm-planner.md
+    link     agent fm-safety.md
+    agents: installed 3, already installed 0, conflicts 0, into /tmp/sb/agents
+    install  brief-include.md into /tmp/sb/fmhome/config
+    install  crew-dispatch.json into /tmp/sb/fmhome/config
+  PASS: exit 0, 60 skill symlinks, 3 agent symlinks
+
+=== L2 --copy --dry-run over links changes nothing ===
+$ fm-install-skills.sh --dest D --agents-dest A --copy --dry-run   -> exit 0
+    copy     architect (link to this repo switched to a copy)
+      would: copy_skill architect /tmp/sb/repo/skills/architect /tmp/sb/dest/architect
+    copy     arena (link to this repo switched to a copy)
+      would: copy_skill arena /tmp/sb/repo/skills/arena /tmp/sb/dest/arena
+      would: copy_skill automate-me /tmp/sb/repo/skills/automate-me /tmp/sb/dest/automate-me
+      would: copy_skill benchmark-checklist /tmp/sb/repo/skills/benchmark-checklist /tmp/sb/dest/benchmark-checklist
+      would: copy_skill blast-radius /tmp/sb/repo/skills/blast-radius /tmp/sb/dest/blast-radius
+      would: copy_skill bro /tmp/sb/repo/skills/bro /tmp/sb/dest/bro
+      would: copy_skill correct /tmp/sb/repo/skills/correct /tmp/sb/dest/correct
+      would: copy_skill create-formal-verification-skill /tmp/sb/repo/skills/create-formal-verification-skill /tmp/sb/dest/create-formal-verification-skill
+      would: copy_skill create-verification-skill /tmp/sb/repo/skills/create-verification-skill /tmp/sb/dest/create-verification-skill
+      would: copy_skill figure-it-out /tmp/sb/repo/skills/figure-it-out /tmp/sb/dest/figure-it-out
+      would: copy_skill how /tmp/sb/repo/skills/how /tmp/sb/dest/how
+      would: copy_skill in-your-own-words /tmp/sb/repo/skills/in-your-own-words /tmp/sb/dest/in-your-own-words
+      would: copy_skill interrogate /tmp/sb/repo/skills/interrogate /tmp/sb/dest/interrogate
+      would: copy_skill ketchup-video /tmp/sb/repo/skills/ketchup-video /tmp/sb/dest/ketchup-video
+      would: copy_skill ketchup /tmp/sb/repo/skills/ketchup /tmp/sb/dest/ketchup
+      would: copy_skill maintain-formal-verification-skill /tmp/sb/repo/skills/maintain-formal-verification-skill /tmp/sb/dest/maintain-formal-verification-skill
+      would: copy_skill maintain-verification-skill /tmp/sb/repo/skills/maintain-verification-skill /tmp/sb/dest/maintain-verification-skill
+      would: copy_skill make-bot-ui /tmp/sb/repo/skills/make-bot-ui /tmp/sb/dest/make-bot-ui
+      would: copy_skill no-comments /tmp/sb/repo/skills/no-comments /tmp/sb/dest/no-comments
+      would: copy_skill poteto-help /tmp/sb/repo/skills/poteto-help /tmp/sb/dest/poteto-help
+      would: copy_skill poteto-mode /tmp/sb/repo/skills/poteto-mode /tmp/sb/dest/poteto-mode
+      would: copy_skill principle-attack-the-premise /tmp/sb/repo/skills/principle-attack-the-premise /tmp/sb/dest/principle-attack-the-premise
+      would: copy_skill principle-boundary-discipline /tmp/sb/repo/skills/principle-boundary-discipline /tmp/sb/dest/principle-boundary-discipline
+      would: copy_skill principle-build-the-lever /tmp/sb/repo/skills/principle-build-the-lever /tmp/sb/dest/principle-build-the-lever
+      would: copy_skill principle-encode-lessons-in-structure /tmp/sb/repo/skills/principle-encode-lessons-in-structure /tmp/sb/dest/principle-encode-lessons-in-structure
+      would: copy_skill principle-exhaust-the-design-space /tmp/sb/repo/skills/principle-exhaust-the-design-space /tmp/sb/dest/principle-exhaust-the-design-space
+      would: copy_skill principle-experience-first /tmp/sb/repo/skills/principle-experience-first /tmp/sb/dest/principle-experience-first
+      would: copy_skill principle-explain-the-number /tmp/sb/repo/skills/principle-explain-the-number /tmp/sb/dest/principle-explain-the-number
+      would: copy_skill principle-fix-root-causes /tmp/sb/repo/skills/principle-fix-root-causes /tmp/sb/dest/principle-fix-root-causes
+      would: copy_skill principle-foundational-thinking /tmp/sb/repo/skills/principle-foundational-thinking /tmp/sb/dest/principle-foundational-thinking
+      would: copy_skill principle-guard-the-context-window /tmp/sb/repo/skills/principle-guard-the-context-window /tmp/sb/dest/principle-guard-the-context-window
+      would: copy_skill principle-laziness-protocol /tmp/sb/repo/skills/principle-laziness-protocol /tmp/sb/dest/principle-laziness-protocol
+      would: copy_skill principle-make-operations-idempotent /tmp/sb/repo/skills/principle-make-operations-idempotent /tmp/sb/dest/principle-make-operations-idempotent
+      would: copy_skill principle-migrate-callers-then-delete-legacy-apis /tmp/sb/repo/skills/principle-migrate-callers-then-delete-legacy-apis /tmp/sb/dest/principle-migrate-callers-then-delete-legacy-apis
+      would: copy_skill principle-minimize-reader-load /tmp/sb/repo/skills/principle-minimize-reader-load /tmp/sb/dest/principle-minimize-reader-load
+      would: copy_skill principle-model-the-domain /tmp/sb/repo/skills/principle-model-the-domain /tmp/sb/dest/principle-model-the-domain
+      would: copy_skill principle-never-block-on-the-human /tmp/sb/repo/skills/principle-never-block-on-the-human /tmp/sb/dest/principle-never-block-on-the-human
+      would: copy_skill principle-outcome-oriented-execution /tmp/sb/repo/skills/principle-outcome-oriented-execution /tmp/sb/dest/principle-outcome-oriented-execution
+      would: copy_skill principle-prove-it-works /tmp/sb/repo/skills/principle-prove-it-works /tmp/sb/dest/principle-prove-it-works
+      would: copy_skill principle-redesign-from-first-principles /tmp/sb/repo/skills/principle-redesign-from-first-principles /tmp/sb/dest/principle-redesign-from-first-principles
+      would: copy_skill principle-separate-before-serializing-shared-state /tmp/sb/repo/skills/principle-separate-before-serializing-shared-state /tmp/sb/dest/principle-separate-before-serializing-shared-state
+      would: copy_skill principle-sequence-verifiable-units /tmp/sb/repo/skills/principle-sequence-verifiable-units /tmp/sb/dest/principle-sequence-verifiable-units
+      would: copy_skill principle-subtract-before-you-add /tmp/sb/repo/skills/principle-subtract-before-you-add /tmp/sb/dest/principle-subtract-before-you-add
+      would: copy_skill principle-test-behavior-not-implementation /tmp/sb/repo/skills/principle-test-behavior-not-implementation /tmp/sb/dest/principle-test-behavior-not-implementation
+      would: copy_skill principle-type-system-discipline /tmp/sb/repo/skills/principle-type-system-discipline /tmp/sb/dest/principle-type-system-discipline
+      would: copy_skill recall /tmp/sb/repo/skills/recall /tmp/sb/dest/recall
+      would: copy_skill reflect /tmp/sb/repo/skills/reflect /tmp/sb/dest/reflect
+      would: copy_skill reframe /tmp/sb/repo/skills/reframe /tmp/sb/dest/reframe
+      would: copy_skill setup-pstack /tmp/sb/repo/skills/setup-pstack /tmp/sb/dest/setup-pstack
+      would: copy_skill sharpen /tmp/sb/repo/skills/sharpen /tmp/sb/dest/sharpen
+      would: copy_skill show-me-your-work /tmp/sb/repo/skills/show-me-your-work /tmp/sb/dest/show-me-your-work
+      would: copy_skill statechart /tmp/sb/repo/skills/statechart /tmp/sb/dest/statechart
+      would: copy_skill stow /tmp/sb/repo/skills/stow /tmp/sb/dest/stow
+      would: copy_skill swarm /tmp/sb/repo/skills/swarm /tmp/sb/dest/swarm
+      would: copy_skill tdd /tmp/sb/repo/skills/tdd /tmp/sb/dest/tdd
+      would: copy_skill teach /tmp/sb/repo/skills/teach /tmp/sb/dest/teach
+      would: copy_skill technical-writing /tmp/sb/repo/skills/technical-writing /tmp/sb/dest/technical-writing
+      would: copy_skill typescript-best-practices /tmp/sb/repo/skills/typescript-best-practices /tmp/sb/dest/typescript-best-practices
+      would: copy_skill unslop /tmp/sb/repo/skills/unslop /tmp/sb/dest/unslop
+      would: copy_skill why /tmp/sb/repo/skills/why /tmp/sb/dest/why
+    copied 60, already current 0, conflicts 0, into /tmp/sb/dest
+    copy     agent fm-builder.md (link to this repo switched to a copy)
+      would: rm -f /tmp/sb/agents/fm-builder.md
+      would: cp -f /tmp/sb/repo/agents/fm-builder.md /tmp/sb/agents/fm-builder.md
+    copy     agent fm-planner.md (link to this repo switched to a copy)
+      would: rm -f /tmp/sb/agents/fm-planner.md
+      would: cp -f /tmp/sb/repo/agents/fm-planner.md /tmp/sb/agents/fm-planner.md
+    copy     agent fm-safety.md (link to this repo switched to a copy)
+      would: rm -f /tmp/sb/agents/fm-safety.md
+      would: cp -f /tmp/sb/repo/agents/fm-safety.md /tmp/sb/agents/fm-safety.md
+    agents: installed 3, already installed 0, conflicts 0, into /tmp/sb/agents
+  PASS: nothing changed
+
+=== L3 --copy over a default install ===
+$ fm-install-skills.sh --dest D --agents-dest A --copy   -> exit 0
+    copy     architect (link to this repo switched to a copy)
+    copy     arena (link to this repo switched to a copy)
+    copied 60, already current 0, conflicts 0, into /tmp/sb/dest
+    copy     agent fm-builder.md (link to this repo switched to a copy)
+    copy     agent fm-planner.md (link to this repo switched to a copy)
+    copy     agent fm-safety.md (link to this repo switched to a copy)
+    agents: installed 3, already installed 0, conflicts 0, into /tmp/sb/agents
+  PASS: exit 0
+  PASS: no symlinks left in either destination
+  PASS: sources untouched (content, type, mode)
+  PASS: skill copies equal sources incl. modes
+  PASS: exec script executable in copy
+  PASS: agent copies equal sources
+$ fm-install-skills.sh --dest D --agents-dest A --copy   -> exit 0
+    copied 0, already current 60, conflicts 0, into /tmp/sb/dest
+    agents: installed 0, already installed 3, conflicts 0, into /tmp/sb/agents
+  PASS: re-run no-op
+  PASS: agents already installed 3
+
+=== L4 drift in modes / types / content is overwritten ===
+  PASS: checkout unaffected
+$ fm-install-skills.sh --dest D --agents-dest A --copy --dry-run   -> exit 0
+    refresh  arena (installed copy overwritten to match the source)
+      would: copy_skill arena /tmp/sb/repo/skills/arena /tmp/sb/dest/arena
+    refresh  bro (installed copy overwritten to match the source)
+      would: copy_skill bro /tmp/sb/repo/skills/bro /tmp/sb/dest/bro
+    refresh  how (installed copy overwritten to match the source)
+      would: copy_skill how /tmp/sb/repo/skills/how /tmp/sb/dest/how
+    refresh  poteto-mode (installed copy overwritten to match the source)
+      would: copy_skill poteto-mode /tmp/sb/repo/skills/poteto-mode /tmp/sb/dest/poteto-mode
+    refresh  tdd (installed copy overwritten to match the source)
+      would: copy_skill tdd /tmp/sb/repo/skills/tdd /tmp/sb/dest/tdd
+    refresh  unslop (installed copy overwritten to match the source)
+      would: copy_skill unslop /tmp/sb/repo/skills/unslop /tmp/sb/dest/unslop
+    refresh  why (installed copy overwritten to match the source)
+      would: copy_skill why /tmp/sb/repo/skills/why /tmp/sb/dest/why
+    copied 7, already current 53, conflicts 0, into /tmp/sb/dest
+    agents: installed 0, already installed 3, conflicts 0, into /tmp/sb/agents
+  PASS: dry run changes nothing
+$ fm-install-skills.sh --dest D --agents-dest A --copy   -> exit 0
+    refresh  arena (installed copy overwritten to match the source)
+    refresh  bro (installed copy overwritten to match the source)
+    refresh  how (installed copy overwritten to match the source)
+    refresh  poteto-mode (installed copy overwritten to match the source)
+    refresh  tdd (installed copy overwritten to match the source)
+    refresh  unslop (installed copy overwritten to match the source)
+    refresh  why (installed copy overwritten to match the source)
+    copied 7, already current 53, conflicts 0, into /tmp/sb/dest
+    agents: installed 0, already installed 3, conflicts 0, into /tmp/sb/agents
+  PASS: 7 refreshed
+  PASS: exec restored, extra exec removed
+  PASS: strays removed
+  PASS: symlink target in source survived
+
+=== L5 source exec-bit-only change (as a pull can do) reaches the copy ===
+$ fm-install-skills.sh --dest D --agents-dest A --copy   -> exit 0
+    refresh  poteto-mode (installed copy overwritten to match the source)
+    copied 1, already current 59, conflicts 0, into /tmp/sb/dest
+    agents: installed 0, already installed 3, conflicts 0, into /tmp/sb/agents
+  PASS: refresh reported
+  PASS: copy mode follows source
+
+=== L6 flagless run on a copy install (documented behaviour) ===
+$ fm-install-skills.sh --dest D --agents-dest A    -> exit 0
+    copy     architect is an installed copy, left as is (re-run with --copy to refresh it)
+    copy     arena is an installed copy, left as is (re-run with --copy to refresh it)
+    linked 0, already linked 0, copies left as is 60, conflicts 0, into /tmp/sb/dest
+    link     agent fm-builder.md (identical copy replaced by a link)
+    link     agent fm-planner.md (identical copy replaced by a link)
+    link     agent fm-safety.md (identical copy replaced by a link)
+    agents: installed 3, already installed 0, conflicts 0, into /tmp/sb/agents
+  PASS: skill copies left as is
+  PASS: identical agent copies become symlinks
+$ fm-install-skills.sh --dest D --agents-dest A --copy   -> exit 0
+    copied 0, already current 60, conflicts 0, into /tmp/sb/dest
+    copy     agent fm-builder.md (link to this repo switched to a copy)
+    copy     agent fm-planner.md (link to this repo switched to a copy)
+    copy     agent fm-safety.md (link to this repo switched to a copy)
+    agents: installed 3, already installed 0, conflicts 0, into /tmp/sb/agents
+  PASS: --copy switches agents back, exit 0, sources intact
+
+=== L7 foreign targets: conflict, then --force backup ===
+$ fm-install-skills.sh --dest D --agents-dest A --copy   -> exit 1
+    copy     architect
+    copy     arena
+    conflict how: /tmp/sb/dest/how exists and was not installed by this script (use --force to back it up and replace it)
+    conflict poteto-mode: /tmp/sb/dest/poteto-mode exists and was not installed by this script (use --force to back it up and replace it)
+    conflict tdd: /tmp/sb/dest/tdd exists and was not installed by this script (use --force to back it up and replace it)
+    copied 57, already current 0, conflicts 3, into /tmp/sb/dest
+    link     agent fm-builder.md
+    link     agent fm-planner.md
+    conflict agent fm-safety.md: /tmp/sb/agents/fm-safety.md exists and is not this repo's file (use --force to back it up and replace it)
+    agents: installed 2, already installed 0, conflicts 1, into /tmp/sb/agents
+  PASS: exit 1, 3 skill + 1 agent conflicts
+$ fm-install-skills.sh --dest D --agents-dest A --copy --force   -> exit 0
+    replace  how (old copy kept in /tmp/sb/dest/.pstack-backup-1795988393/how)
+    replace  poteto-mode (old copy kept in /tmp/sb/dest/.pstack-backup-1795988393/poteto-mode)
+    replace  tdd (old copy kept in /tmp/sb/dest/.pstack-backup-1795988393/tdd)
+    copied 3, already current 57, conflicts 0, into /tmp/sb/dest
+    replace  agent fm-safety.md (old file kept in /tmp/sb/agents/.pstack-backup-1795988396/fm-safety.md)
+    agents: installed 1, already installed 2, conflicts 0, into /tmp/sb/agents
+  PASS: exit 0, no symlinks left
+  PASS: link targets untouched
+  PASS: backup holds own dir
+
+=== L8 repository test file for the installer ===
+1..18
+ok - the dispatch template is copied, never overwritten, and --force backs it up
+ok - the brief include is copied, never overwritten, and --force backs it up
+ok - installs agent types and re-running is a no-op
+ok - --dry-run previews without installing
+ok - a foreign file is a conflict and --force backs it up
+ok - an identical pre-existing file counts as installed
+ok - a stale copy refreshes and a user-edited copy is a conflict
+ok - --copy installs a skill as a copy that keeps exec bits
+ok - without --copy skills are still links
+ok - a link becomes a copy and the source skill is intact
+ok - an edited installed copy is overwritten on --copy and untouched otherwise
+ok - a directory the script did not install is a conflict and --force backs it up
+ok - --copy refreshes drift in modes and non-regular entries
+ok - a directory that replaced an installed copy is a conflict
+ok - the skill manifest drops names found as links or missing
+ok - --copy switches agent links to copies and leaves the sources intact
+ok - an interrupted copy is refreshed by the next --copy run
+ok - --dry-run reports skill copy actions and changes nothing
+FM_TEST_COMPLETE
+  PASS: tests/fm-install-skills.test.sh exit 0
+
+FAILS=0

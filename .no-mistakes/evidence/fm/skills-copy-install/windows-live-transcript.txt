@@ -1,0 +1,419 @@
+host: MINGW64_NT-10.0-19045; skills with SKILL.md: 60; files under skills/: 520
+sample skills: X=poteto-mode S=architect T=blast-radius F=how
+
+=== S1 default mode unchanged: base-commit installer vs new installer ===
+$ fm-install-skills.sh --dest D --agents-dest A    -> exit 0 (22s)
+    repair   .claude/skills (link to .agents/skills)
+    link     architect
+    link     arena
+    link     automate-me
+    linked 60, already linked 0, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest
+    link     agent fm-builder.md
+    link     agent fm-planner.md
+    link     agent fm-safety.md
+    agents: installed 3, already installed 0, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/agents
+    install  brief-include.md into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/fmhome/config
+    install  crew-dispatch.json into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/fmhome/config
+    [output lines: 68; repeated per-skill lines trimmed to 3]
+$ fm-install-skills.sh --dest D --agents-dest A    -> exit 0 (28s)
+    link     architect
+    link     arena
+    link     automate-me
+    linked 60, already linked 0, copies left as is 0, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest
+    link     agent fm-builder.md
+    link     agent fm-planner.md
+    link     agent fm-safety.md
+    agents: installed 3, already installed 0, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/agents
+    install  brief-include.md into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/fmhome/config
+    install  crew-dispatch.json into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/fmhome/config
+    [output lines: 67; repeated per-skill lines trimmed to 3]
+  base layout: links=60 plain=0 ; new layout: links=60 plain=0
+  PASS: same layout as base
+  PASS: all skills are junctions
+  PASS: exit codes equal (0/0)
+  FAIL: per-item output identical to base apart from summary line
+  PASS: no skill manifest in default mode
+
+=== S2 --copy --dry-run over a linked install changes nothing ===
+$ fm-install-skills.sh --dest D --agents-dest A --copy --dry-run   -> exit 0 (65s)
+    copy     architect (link to this repo switched to a copy)
+      would: copy_skill architect /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/architect /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/architect
+    copy     arena (link to this repo switched to a copy)
+      would: copy_skill arena /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/arena /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/arena
+    copy     automate-me (link to this repo switched to a copy)
+      would: copy_skill automate-me /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/automate-me /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/automate-me
+      would: copy_skill benchmark-checklist /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/benchmark-checklist /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/benchmark-checklist
+      would: copy_skill blast-radius /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/blast-radius /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/blast-radius
+      would: copy_skill bro /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/bro /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/bro
+      would: copy_skill correct /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/correct /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/correct
+      would: copy_skill create-formal-verification-skill /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/create-formal-verification-skill /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/create-formal-verification-skill
+      would: copy_skill create-verification-skill /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/create-verification-skill /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/create-verification-skill
+      would: copy_skill figure-it-out /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/figure-it-out /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/figure-it-out
+      would: copy_skill how /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/how /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/how
+      would: copy_skill in-your-own-words /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/in-your-own-words /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/in-your-own-words
+      would: copy_skill interrogate /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/interrogate /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/interrogate
+      would: copy_skill ketchup-video /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/ketchup-video /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/ketchup-video
+      would: copy_skill ketchup /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/ketchup /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/ketchup
+      would: copy_skill maintain-formal-verification-skill /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/maintain-formal-verification-skill /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/maintain-formal-verification-skill
+      would: copy_skill maintain-verification-skill /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/maintain-verification-skill /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/maintain-verification-skill
+      would: copy_skill make-bot-ui /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/make-bot-ui /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/make-bot-ui
+      would: copy_skill no-comments /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/no-comments /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/no-comments
+      would: copy_skill poteto-help /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/poteto-help /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/poteto-help
+      would: copy_skill poteto-mode /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/poteto-mode /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/poteto-mode
+      would: copy_skill principle-attack-the-premise /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-attack-the-premise /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-attack-the-premise
+      would: copy_skill principle-boundary-discipline /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-boundary-discipline /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-boundary-discipline
+      would: copy_skill principle-build-the-lever /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-build-the-lever /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-build-the-lever
+      would: copy_skill principle-encode-lessons-in-structure /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-encode-lessons-in-structure /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-encode-lessons-in-structure
+      would: copy_skill principle-exhaust-the-design-space /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-exhaust-the-design-space /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-exhaust-the-design-space
+      would: copy_skill principle-experience-first /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-experience-first /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-experience-first
+      would: copy_skill principle-explain-the-number /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-explain-the-number /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-explain-the-number
+      would: copy_skill principle-fix-root-causes /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-fix-root-causes /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-fix-root-causes
+      would: copy_skill principle-foundational-thinking /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-foundational-thinking /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-foundational-thinking
+      would: copy_skill principle-guard-the-context-window /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-guard-the-context-window /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-guard-the-context-window
+      would: copy_skill principle-laziness-protocol /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-laziness-protocol /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-laziness-protocol
+      would: copy_skill principle-make-operations-idempotent /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-make-operations-idempotent /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-make-operations-idempotent
+      would: copy_skill principle-migrate-callers-then-delete-legacy-apis /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-migrate-callers-then-delete-legacy-apis /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-migrate-callers-then-delete-legacy-apis
+      would: copy_skill principle-minimize-reader-load /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-minimize-reader-load /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-minimize-reader-load
+      would: copy_skill principle-model-the-domain /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-model-the-domain /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-model-the-domain
+      would: copy_skill principle-never-block-on-the-human /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-never-block-on-the-human /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-never-block-on-the-human
+      would: copy_skill principle-outcome-oriented-execution /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-outcome-oriented-execution /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-outcome-oriented-execution
+      would: copy_skill principle-prove-it-works /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-prove-it-works /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-prove-it-works
+      would: copy_skill principle-redesign-from-first-principles /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-redesign-from-first-principles /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-redesign-from-first-principles
+      would: copy_skill principle-separate-before-serializing-shared-state /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-separate-before-serializing-shared-state /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-separate-before-serializing-shared-state
+      would: copy_skill principle-sequence-verifiable-units /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-sequence-verifiable-units /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-sequence-verifiable-units
+      would: copy_skill principle-subtract-before-you-add /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-subtract-before-you-add /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-subtract-before-you-add
+      would: copy_skill principle-test-behavior-not-implementation /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-test-behavior-not-implementation /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-test-behavior-not-implementation
+      would: copy_skill principle-type-system-discipline /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-type-system-discipline /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-type-system-discipline
+      would: copy_skill recall /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/recall /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/recall
+      would: copy_skill reflect /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/reflect /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/reflect
+      would: copy_skill reframe /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/reframe /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/reframe
+      would: copy_skill setup-pstack /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/setup-pstack /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/setup-pstack
+      would: copy_skill sharpen /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/sharpen /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/sharpen
+      would: copy_skill show-me-your-work /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/show-me-your-work /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/show-me-your-work
+      would: copy_skill statechart /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/statechart /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/statechart
+      would: copy_skill stow /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/stow /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/stow
+      would: copy_skill swarm /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/swarm /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/swarm
+      would: copy_skill tdd /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/tdd /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/tdd
+      would: copy_skill teach /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/teach /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/teach
+      would: copy_skill technical-writing /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/technical-writing /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/technical-writing
+      would: copy_skill typescript-best-practices /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/typescript-best-practices /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/typescript-best-practices
+      would: copy_skill unslop /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/unslop /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/unslop
+      would: copy_skill why /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/why /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/why
+    copied 60, already current 0, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest
+    agents: installed 0, already installed 3, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/agents
+    [output lines: 122; repeated per-skill lines trimmed to 3]
+  PASS: dest, agents, config, sources type/size/mtime/content identical
+  PASS: dry run reports 60 switches
+
+=== S3 junctions switched to copies; sources survive ===
+  PASS: control: with a link install a stray edit DOES land in the checkout
+$ fm-install-skills.sh --dest D --agents-dest A --copy   -> exit 0 (170s)
+    copy     architect (link to this repo switched to a copy)
+    copy     arena (link to this repo switched to a copy)
+    copy     automate-me (link to this repo switched to a copy)
+    copied 60, already current 0, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest
+    agents: installed 0, already installed 3, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/agents
+    [output lines: 62; repeated per-skill lines trimmed to 3]
+  PASS: exit 0
+  PASS: all skills are now plain directories (links=0 plain=60)
+  PASS: source tree intact after removing junctions
+  PASS: copies match sources (diff -r, marker excluded)
+  PASS: every copy has a marker
+  PASS: manifest lists 60 names
+  PASS: exec files in source are executable in copies
+
+=== S4 no-op re-run ===
+$ fm-install-skills.sh --dest D --agents-dest A --copy   -> exit 0 (204s)
+    copied 0, already current 60, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest
+    agents: installed 0, already installed 3, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/agents
+    [output lines: 2; repeated per-skill lines trimmed to 3]
+  PASS: exit 0
+  PASS: already current 60
+  PASS: nothing refreshed
+
+=== S5 stray edit lands in the copy, next --copy overwrites it ===
+  PASS: checkout unaffected by edit
+$ fm-install-skills.sh --dest D --agents-dest A --copy --dry-run   -> exit 0 (185s)
+    refresh  architect (installed copy overwritten to match the source)
+      would: copy_skill architect /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/architect /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/architect
+    refresh  poteto-mode (installed copy overwritten to match the source)
+      would: copy_skill poteto-mode /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/poteto-mode /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/poteto-mode
+    copied 2, already current 58, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest
+    agents: installed 0, already installed 3, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/agents
+    [output lines: 6; repeated per-skill lines trimmed to 3]
+  PASS: dry run over drifted copy changes nothing
+$ fm-install-skills.sh --dest D --agents-dest A --copy --dry-run --force   -> exit 0 (186s)
+    refresh  architect (installed copy overwritten to match the source)
+      would: copy_skill architect /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/architect /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/architect
+    refresh  poteto-mode (installed copy overwritten to match the source)
+      would: copy_skill poteto-mode /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/poteto-mode /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/poteto-mode
+    copied 2, already current 58, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest
+    agents: installed 0, already installed 3, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/agents
+    [output lines: 6; repeated per-skill lines trimmed to 3]
+  PASS: dry run --force changes nothing
+$ fm-install-skills.sh --dest D --agents-dest A    -> exit 0 (134s)
+    copy     architect is an installed copy, left as is (re-run with --copy to refresh it)
+    copy     arena is an installed copy, left as is (re-run with --copy to refresh it)
+    copy     automate-me is an installed copy, left as is (re-run with --copy to refresh it)
+    linked 0, already linked 0, copies left as is 60, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest
+    agents: installed 0, already installed 3, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/agents
+    [output lines: 62; repeated per-skill lines trimmed to 3]
+  PASS: default run reports installed copy
+  PASS: default run leaves the edit
+  PASS: default run keeps all plain, exit 0
+$ fm-install-skills.sh --dest D --agents-dest A --copy   -> exit 0 (176s)
+    refresh  architect (installed copy overwritten to match the source)
+    refresh  poteto-mode (installed copy overwritten to match the source)
+    copied 2, already current 58, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest
+    agents: installed 0, already installed 3, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/agents
+    [output lines: 4; repeated per-skill lines trimmed to 3]
+  PASS: refresh reported for exactly the 2 drifted skills
+  PASS: edit overwritten
+  PASS: stray file and dir removed
+  PASS: source intact
+
+=== S6 a source update does not change a copy until re-run ===
+  PASS: copy unchanged after source update
+$ fm-install-skills.sh --dest D --agents-dest A --copy   -> exit 0 (183s)
+    refresh  poteto-mode (installed copy overwritten to match the source)
+    copied 1, already current 59, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest
+    agents: installed 0, already installed 3, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/agents
+    [output lines: 3; repeated per-skill lines trimmed to 3]
+  PASS: re-run picks up source update
+
+=== S7 missing skill: default links it, --copy copies it ===
+$ fm-install-skills.sh --dest D --agents-dest A    -> exit 0 (134s)
+    copy     architect is an installed copy, left as is (re-run with --copy to refresh it)
+    copy     arena is an installed copy, left as is (re-run with --copy to refresh it)
+    copy     automate-me is an installed copy, left as is (re-run with --copy to refresh it)
+    link     poteto-mode
+    linked 1, already linked 0, copies left as is 59, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest
+    agents: installed 0, already installed 3, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/agents
+    [output lines: 62; repeated per-skill lines trimmed to 3]
+  PASS: default linked the missing skill
+  PASS: manifest dropped linked name
+$ fm-install-skills.sh --dest D --agents-dest A --copy   -> exit 0 (186s)
+    copy     poteto-mode
+    copied 1, already current 59, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest
+    agents: installed 0, already installed 3, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/agents
+    [output lines: 3; repeated per-skill lines trimmed to 3]
+  PASS: --copy created it
+  PASS: plain dir
+
+=== S8 adversarial: junction INSIDE an installed copy must not delete its target on refresh ===
+$ fm-install-skills.sh --dest D --agents-dest A --copy   -> exit 0 (195s)
+    refresh  poteto-mode (installed copy overwritten to match the source)
+    copied 1, already current 59, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest
+    agents: installed 0, already installed 3, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/agents
+    [output lines: 3; repeated per-skill lines trimmed to 3]
+  PASS: exit 0 and one refresh
+  PASS: external junction target survived
+  PASS: source skill reached by nested junction survived
+  PASS: stray junctions removed
+
+=== S9 adversarial: targets the script did not install are conflicts ===
+  seeded: poteto-mode(foreign dir) architect(marker only) blast-radius(manifest only) unslop(plain file) how(junction elsewhere)
+$ fm-install-skills.sh --dest D --agents-dest A --copy   -> exit 1 (43s)
+    conflict architect: /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/architect exists and was not installed by this script (use --force to back it up and replace it)
+    copy     arena
+    copy     automate-me
+    copy     benchmark-checklist
+    conflict blast-radius: /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/blast-radius exists and was not installed by this script (use --force to back it up and replace it)
+    conflict how: /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/how exists and was not installed by this script (use --force to back it up and replace it)
+    conflict poteto-mode: /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/poteto-mode exists and was not installed by this script (use --force to back it up and replace it)
+    conflict unslop: /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/unslop exists and was not installed by this script (use --force to back it up and replace it)
+    copied 55, already current 0, conflicts 5, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest
+    link     agent fm-builder.md
+    link     agent fm-planner.md
+    link     agent fm-safety.md
+    agents: installed 3, already installed 0, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/agents
+    install  brief-include.md into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/fmhome/config
+    install  crew-dispatch.json into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/fmhome/config
+    [output lines: 67; repeated per-skill lines trimmed to 3]
+  PASS: exit 1
+  PASS: 5 skill conflicts, others still copied
+  PASS: conflicting content untouched
+$ fm-install-skills.sh --dest D --agents-dest A --copy --force --dry-run   -> exit 0 (187s)
+    replace  architect (old copy kept in /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/.pstack-backup-1795990523/architect)
+      would: mkdir -p /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/.pstack-backup-1795990523
+      would: mv /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/architect /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/.pstack-backup-1795990523/architect
+      would: copy_skill architect /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/architect /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/architect
+    replace  blast-radius (old copy kept in /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/.pstack-backup-1795990523/blast-radius)
+      would: mkdir -p /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/.pstack-backup-1795990523
+      would: mv /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/blast-radius /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/.pstack-backup-1795990523/blast-radius
+      would: copy_skill blast-radius /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/blast-radius /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/blast-radius
+    replace  how (old copy kept in /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/.pstack-backup-1795990523/how)
+      would: mkdir -p /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/.pstack-backup-1795990523
+      would: mv /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/how /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/.pstack-backup-1795990523/how
+      would: copy_skill how /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/how /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/how
+    replace  poteto-mode (old copy kept in /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/.pstack-backup-1795990523/poteto-mode)
+      would: mkdir -p /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/.pstack-backup-1795990523
+      would: mv /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/poteto-mode /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/.pstack-backup-1795990523/poteto-mode
+      would: copy_skill poteto-mode /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/poteto-mode /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/poteto-mode
+    replace  unslop (old copy kept in /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/.pstack-backup-1795990523/unslop)
+      would: mkdir -p /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/.pstack-backup-1795990523
+      would: mv /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/unslop /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/.pstack-backup-1795990523/unslop
+      would: copy_skill unslop /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/unslop /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/unslop
+    copied 5, already current 55, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest
+    agents: installed 0, already installed 3, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/agents
+    [output lines: 22; repeated per-skill lines trimmed to 3]
+  PASS: --force --dry-run changes nothing
+$ fm-install-skills.sh --dest D --agents-dest A --copy --force   -> exit 0 (197s)
+    replace  architect (old copy kept in /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/.pstack-backup-1795990712/architect)
+    replace  blast-radius (old copy kept in /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/.pstack-backup-1795990712/blast-radius)
+    replace  how (old copy kept in /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/.pstack-backup-1795990712/how)
+    replace  poteto-mode (old copy kept in /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/.pstack-backup-1795990712/poteto-mode)
+    replace  unslop (old copy kept in /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/.pstack-backup-1795990712/unslop)
+    copied 5, already current 55, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest
+    agents: installed 0, already installed 3, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/agents
+    [output lines: 7; repeated per-skill lines trimmed to 3]
+  PASS: exit 0
+  PASS: backups hold originals
+  PASS: foreign junction target intact
+  PASS: former foreign junction is now a recorded plain copy
+  PASS: sources intact
+
+=== S10 adversarial: user replaces an installed copy with own dir -> never deleted ===
+$ fm-install-skills.sh --dest D --agents-dest A --dry-run   -> exit 1 (131s)
+    copy     architect is an installed copy, left as is (re-run with --copy to refresh it)
+    copy     arena is an installed copy, left as is (re-run with --copy to refresh it)
+    copy     automate-me is an installed copy, left as is (re-run with --copy to refresh it)
+    conflict poteto-mode: /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/poteto-mode exists and was not installed by this script (use --force to back it up and replace it)
+    linked 0, already linked 0, copies left as is 59, conflicts 1, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest
+    agents: installed 0, already installed 3, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/agents
+    [output lines: 62; repeated per-skill lines trimmed to 3]
+  PASS: conflict (--dry-run), content kept
+$ fm-install-skills.sh --dest D --agents-dest A --copy   -> exit 1 (196s)
+    conflict poteto-mode: /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/poteto-mode exists and was not installed by this script (use --force to back it up and replace it)
+    copied 0, already current 59, conflicts 1, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest
+    agents: installed 0, already installed 3, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/agents
+    [output lines: 3; repeated per-skill lines trimmed to 3]
+  PASS: conflict (--copy), content kept
+
+=== S11 adversarial: interrupted copy (cp fails mid-run) recovers ===
+$ fm-install-skills.sh --dest D --agents-dest A --copy   -> exit 1 (14s)
+    copy     architect
+    copy     arena
+    copy     automate-me
+    [output lines: 21; repeated per-skill lines trimmed to 3]
+  PASS: interrupted run failed
+$ fm-install-skills.sh --dest D --agents-dest A --copy   -> exit 0 (96s)
+    refresh  poteto-mode (installed copy overwritten to match the source)
+    copy     principle-attack-the-premise
+    copy     principle-boundary-discipline
+    copy     principle-build-the-lever
+    copied 40, already current 20, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest
+    link     agent fm-builder.md
+    link     agent fm-planner.md
+    link     agent fm-safety.md
+    agents: installed 3, already installed 0, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/agents
+    install  brief-include.md into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/fmhome/config
+    install  crew-dispatch.json into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/fmhome/config
+    [output lines: 47; repeated per-skill lines trimmed to 3]
+  PASS: next run exit 0
+  PASS: partial copy refreshed
+  PASS: copy complete
+
+=== S12 default --force leaves copies; documented uninstall; fresh dry run ===
+$ fm-install-skills.sh --dest D --agents-dest A --force   -> exit 0 (133s)
+    copy     architect is an installed copy, left as is (re-run with --copy to refresh it)
+    copy     arena is an installed copy, left as is (re-run with --copy to refresh it)
+    copy     automate-me is an installed copy, left as is (re-run with --copy to refresh it)
+    linked 0, already linked 0, copies left as is 60, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest
+    agents: installed 0, already installed 3, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/agents
+    [output lines: 62; repeated per-skill lines trimmed to 3]
+  PASS: default --force leaves installed copies
+  PASS: plain delete of copies leaves sources intact
+$ fm-install-skills.sh --dest D --agents-dest A --copy --dry-run   -> exit 0 (5s)
+    copy     architect
+      would: copy_skill architect /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/architect /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/architect
+    copy     arena
+      would: copy_skill arena /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/arena /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/arena
+    copy     automate-me
+      would: copy_skill automate-me /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/automate-me /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/automate-me
+      would: copy_skill benchmark-checklist /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/benchmark-checklist /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/benchmark-checklist
+      would: copy_skill blast-radius /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/blast-radius /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/blast-radius
+      would: copy_skill bro /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/bro /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/bro
+      would: copy_skill correct /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/correct /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/correct
+      would: copy_skill create-formal-verification-skill /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/create-formal-verification-skill /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/create-formal-verification-skill
+      would: copy_skill create-verification-skill /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/create-verification-skill /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/create-verification-skill
+      would: copy_skill figure-it-out /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/figure-it-out /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/figure-it-out
+      would: copy_skill how /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/how /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/how
+      would: copy_skill in-your-own-words /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/in-your-own-words /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/in-your-own-words
+      would: copy_skill interrogate /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/interrogate /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/interrogate
+      would: copy_skill ketchup-video /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/ketchup-video /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/ketchup-video
+      would: copy_skill ketchup /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/ketchup /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/ketchup
+      would: copy_skill maintain-formal-verification-skill /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/maintain-formal-verification-skill /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/maintain-formal-verification-skill
+      would: copy_skill maintain-verification-skill /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/maintain-verification-skill /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/maintain-verification-skill
+      would: copy_skill make-bot-ui /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/make-bot-ui /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/make-bot-ui
+      would: copy_skill no-comments /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/no-comments /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/no-comments
+      would: copy_skill poteto-help /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/poteto-help /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/poteto-help
+      would: copy_skill poteto-mode /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/poteto-mode /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/poteto-mode
+      would: copy_skill principle-attack-the-premise /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-attack-the-premise /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-attack-the-premise
+      would: copy_skill principle-boundary-discipline /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-boundary-discipline /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-boundary-discipline
+      would: copy_skill principle-build-the-lever /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-build-the-lever /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-build-the-lever
+      would: copy_skill principle-encode-lessons-in-structure /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-encode-lessons-in-structure /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-encode-lessons-in-structure
+      would: copy_skill principle-exhaust-the-design-space /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-exhaust-the-design-space /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-exhaust-the-design-space
+      would: copy_skill principle-experience-first /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-experience-first /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-experience-first
+      would: copy_skill principle-explain-the-number /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-explain-the-number /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-explain-the-number
+      would: copy_skill principle-fix-root-causes /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-fix-root-causes /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-fix-root-causes
+      would: copy_skill principle-foundational-thinking /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-foundational-thinking /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-foundational-thinking
+      would: copy_skill principle-guard-the-context-window /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-guard-the-context-window /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-guard-the-context-window
+      would: copy_skill principle-laziness-protocol /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-laziness-protocol /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-laziness-protocol
+      would: copy_skill principle-make-operations-idempotent /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-make-operations-idempotent /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-make-operations-idempotent
+      would: copy_skill principle-migrate-callers-then-delete-legacy-apis /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-migrate-callers-then-delete-legacy-apis /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-migrate-callers-then-delete-legacy-apis
+      would: copy_skill principle-minimize-reader-load /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-minimize-reader-load /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-minimize-reader-load
+      would: copy_skill principle-model-the-domain /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-model-the-domain /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-model-the-domain
+      would: copy_skill principle-never-block-on-the-human /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-never-block-on-the-human /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-never-block-on-the-human
+      would: copy_skill principle-outcome-oriented-execution /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-outcome-oriented-execution /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-outcome-oriented-execution
+      would: copy_skill principle-prove-it-works /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-prove-it-works /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-prove-it-works
+      would: copy_skill principle-redesign-from-first-principles /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-redesign-from-first-principles /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-redesign-from-first-principles
+      would: copy_skill principle-separate-before-serializing-shared-state /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-separate-before-serializing-shared-state /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-separate-before-serializing-shared-state
+      would: copy_skill principle-sequence-verifiable-units /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-sequence-verifiable-units /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-sequence-verifiable-units
+      would: copy_skill principle-subtract-before-you-add /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-subtract-before-you-add /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-subtract-before-you-add
+      would: copy_skill principle-test-behavior-not-implementation /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-test-behavior-not-implementation /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-test-behavior-not-implementation
+      would: copy_skill principle-type-system-discipline /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/principle-type-system-discipline /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/principle-type-system-discipline
+      would: copy_skill recall /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/recall /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/recall
+      would: copy_skill reflect /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/reflect /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/reflect
+      would: copy_skill reframe /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/reframe /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/reframe
+      would: copy_skill setup-pstack /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/setup-pstack /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/setup-pstack
+      would: copy_skill sharpen /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/sharpen /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/sharpen
+      would: copy_skill show-me-your-work /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/show-me-your-work /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/show-me-your-work
+      would: copy_skill statechart /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/statechart /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/statechart
+      would: copy_skill stow /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/stow /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/stow
+      would: copy_skill swarm /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/swarm /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/swarm
+      would: copy_skill tdd /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/tdd /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/tdd
+      would: copy_skill teach /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/teach /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/teach
+      would: copy_skill technical-writing /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/technical-writing /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/technical-writing
+      would: copy_skill typescript-best-practices /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/typescript-best-practices /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/typescript-best-practices
+      would: copy_skill unslop /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/unslop /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/unslop
+      would: copy_skill why /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/skills/why /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest/why
+    copied 60, already current 0, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/dest
+    link     agent fm-builder.md
+      would: cp -f /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/agents/fm-builder.md /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/agents/fm-builder.md
+    link     agent fm-planner.md
+      would: cp -f /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/agents/fm-planner.md /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/agents/fm-planner.md
+    link     agent fm-safety.md
+      would: cp -f /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/agents/fm-safety.md /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/agents/fm-safety.md
+    agents: installed 3, already installed 0, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/agents
+    install  brief-include.md into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/fmhome/config
+      would: mkdir -p /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/fmhome/config
+      would: cp -f /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/templates/brief-include.pstack.md /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/fmhome/config/brief-include.md
+    install  crew-dispatch.json into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/fmhome/config
+      would: mkdir -p /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/fmhome/config
+      would: cp -f /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/repo/docs/examples/crew-dispatch.pstack.json /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/fmhome/config/crew-dispatch.json
+    [output lines: 134; repeated per-skill lines trimmed to 3]
+  PASS: fresh dry run creates nothing
+
+=== help ===
+Usage: fm-install-skills.sh [--dest DIR] [--agents-dest DIR] [--copy] [--force] [--dry-run]
+  --dest DIR         install skills into DIR (default: ~/.claude/skills)
+  --agents-dest DIR  install agent types into DIR (default: ~/.claude/agents)
+  --copy             install skills and agent types as copies, not links
+                     (agent types are copies by default on Windows; skills never are)
+  --force            back up and replace conflicting skills, agent types, and config files
+  --dry-run          print what would change and change nothing
+
+FAILS=1
+
+NOTE: the single FAIL above (S1 per-item output) is an artifact of the test script: the first (base) run also performed the one-time .claude/skills repair, adding one output line. The re-check from an identical starting state passed; see windows-default-mode-vs-base.txt.

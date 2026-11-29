@@ -1,0 +1,12 @@
+=== S1 re-check: default mode, base vs new, same starting state ===
+--- diff base -> new output (exit 0 -> 0) ---
+61c61
+< linked 60, already linked 0, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/s1/dest
+---
+> linked 60, already linked 0, copies left as is 0, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/s1/dest
+  PASS: only the summary line differs
+  PASS: exit codes equal
+linked 0, already linked 60, copies left as is 0, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/s1/dest
+agents: installed 0, already installed 3, conflicts 0, into /c/Users/jbgok/AppData/Local/Temp/fm-skcopy.bU9owv/s1/agents
+  PASS: default re-run is a no-op over junctions
+FAILS=0

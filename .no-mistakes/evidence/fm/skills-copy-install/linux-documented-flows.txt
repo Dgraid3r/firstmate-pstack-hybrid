@@ -1,0 +1,29 @@
+$ [main clone, FM_HOME=fmhome] --copy -> exit 0
+copied 60, already current 0, conflicts 0, into /tmp/sb/dest
+agents: installed 3, already installed 0, conflicts 0, into /tmp/sb/agents
+install  brief-include.md into /tmp/sb/fmhome/config
+install  crew-dispatch.json into /tmp/sb/fmhome/config
+=== documented: main clone's installer with FM_HOME=<secondmate> and --copy ===
+$ [main clone, FM_HOME=smhome] --copy -> exit 0
+copied 0, already current 60, conflicts 0, into /tmp/sb/dest
+agents: installed 0, already installed 3, conflicts 0, into /tmp/sb/agents
+install  brief-include.md into /tmp/sb/smhome/config
+install  crew-dispatch.json into /tmp/sb/smhome/config
+  PASS: installs brief include in secondmate home, copies unchanged, exit 0
+  PASS: no copies refreshed
+=== documented warning: secondmate clone's own script with --copy overwrites copies ===
+$ [secondmate clone, FM_HOME=smhome] --copy -> exit 0
+refresh  bro (installed copy overwritten to match the source)
+copied 1, already current 59, conflicts 0, into /tmp/sb/dest
+agents: installed 0, already installed 3, conflicts 0, into /tmp/sb/agents
+  PASS: bro overwritten with the secondmate version
+$ [main clone, FM_HOME=fmhome] --copy -> exit 0
+refresh  bro (installed copy overwritten to match the source)
+copied 1, already current 59, conflicts 0, into /tmp/sb/dest
+agents: installed 0, already installed 3, conflicts 0, into /tmp/sb/agents
+  PASS: main clone --copy restores its version
+=== documented uninstall of a copy install ===
+left in dest: [] left in agents: []
+  PASS: nothing left behind
+  PASS: sources intact
+FAILS=0
