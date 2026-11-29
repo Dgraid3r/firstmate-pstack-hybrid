@@ -146,9 +146,9 @@ if [ "$WINDOWS" = 1 ] && [ -f "$INTERNAL" ] && [ "$(cat "$INTERNAL")" = "../.age
   fi
 fi
 
-sha() {
-  if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1" | cut -d' ' -f1; else shasum -a 256 "$1" | cut -d' ' -f1; fi
-}
+SHA_CMD=(sha256sum)
+command -v sha256sum >/dev/null 2>&1 || SHA_CMD=(shasum -a 256)
+sha() { "${SHA_CMD[@]}" "$1" | cut -d' ' -f1; }
 
 [ "$DRY" = 1 ] || mkdir -p "$DEST"
 BACKUP="$DEST/.pstack-backup-$(date +%s)"
@@ -159,20 +159,14 @@ linked=0 kept=0 copies=0 conflicts=0
 # tree_hash <dir> -> one checksum over every entry's path, type, executable bit,
 # and file content or link target, leaving out the install marker.
 tree_hash() {
-  (cd "$1" && find . -mindepth 1 ! -path "./$MARKER" | LC_ALL=C sort | while IFS= read -r f; do
-    if [ -L "$f" ]; then
-      printf 'link %s %s\n' "$(readlink "$f")" "$f"
-    elif [ -f "$f" ]; then
-      mode=-; [ ! -x "$f" ] || mode=x
-      printf 'file %s %s %s\n' "$mode" "$(sha "$f")" "$f"
-    elif [ -d "$f" ]; then
-      printf 'dir %s\n' "$f"
-    else
-      printf 'other %s\n' "$f"
-    fi
-  done) | {
-    if command -v sha256sum >/dev/null 2>&1; then sha256sum; else shasum -a 256; fi
-  } | cut -d' ' -f1
+  (cd "$1" && {
+    find . -mindepth 1 ! -path "./$MARKER" -type f -exec "${SHA_CMD[@]}" {} +
+    find . -mindepth 1 ! -path "./$MARKER" \( \
+      -type d -exec printf 'dir %s\n' {} + -o \
+      -type l -exec sh -c 'for l; do printf "link %s %s\n" "$(readlink "$l")" "$l"; done' sh {} + -o \
+      -type f -perm -u+x -exec printf 'exec %s\n' {} + -o \
+      ! -type f -exec printf 'other %s\n' {} + \)
+  }) | LC_ALL=C sort | "${SHA_CMD[@]}" | cut -d' ' -f1
 }
 
 # skill_recorded <name> -> succeeds when the manifest lists <name>.
