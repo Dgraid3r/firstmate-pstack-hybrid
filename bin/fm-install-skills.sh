@@ -161,6 +161,7 @@ linked=0 kept=0 copies=0 conflicts=0
 tree_hash() {
   (cd "$1" && {
     find . -mindepth 1 ! -path "./$MARKER" -type f -exec "${SHA_CMD[@]}" {} +
+    # shellcheck disable=SC2016 # $l expands in the child sh, not here.
     find . -mindepth 1 ! -path "./$MARKER" \( \
       -type d -exec printf 'dir %s\n' {} + -o \
       -type l -exec sh -c 'for l; do printf "link %s %s\n" "$(readlink "$l")" "$l"; done' sh {} + -o \
@@ -210,7 +211,7 @@ place_skill() {
     skill_manifest_set "$1" remove
   fi
 }
-verb=link; [ "$SKILL_COPY" = 1 ] && verb=copy
+verb='link'; [ "$SKILL_COPY" = 1 ] && verb='copy'
 
 for dir in "$SRC_ROOT"/*/; do
   name=$(basename "$dir")

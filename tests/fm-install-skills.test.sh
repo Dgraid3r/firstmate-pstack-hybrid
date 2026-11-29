@@ -337,6 +337,7 @@ test_skill_interrupted_copy_is_refreshed() {
   local out code failbin="$TMP/failbin" real_cp
   real_cp=$(command -v cp)
   mkdir -p "$failbin"
+  # shellcheck disable=SC2016 # $1 and $@ belong to the generated stub.
   printf '#!/usr/bin/env bash\n[ "$1" != -a ] || exit 1\nexec "%s" "$@"\n' "$real_cp" > "$failbin/cp"
   chmod +x "$failbin/cp"
   fresh
