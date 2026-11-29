@@ -1,0 +1,9 @@
+## Links and referenced commands in the new docs section (target tree)
+ok ../templates/brief-include.pstack.md
+ok ../skills/correct/SKILL.md
+ok #sync-with-upstream-pstack
+ok ../skills/poteto-mode/playbooks/eval.md
+ok #update
+ok configuration.md#firstmate-role-configfirstmate-role
+ok /updatefirstmate skill exists
+ok /correct frontmatter disables model invocation (worker must read the file)

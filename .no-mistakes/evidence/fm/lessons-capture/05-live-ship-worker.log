@@ -1,0 +1,57 @@
+## Live Claude worker (claude -p, sonnet/medium) on the ship brief scaffolded from this change; tool calls in order
+ 1 ERR Bash pwd -P; git rev-parse --show-toplevel; git rev-parse --git-dir --git-common-dir; git status; git worktree list; ls -la "$(pwd -P)"
+ 2 ok Read $LAB/live/user-home/.claude/skills/greet-check/SKILL.md
+ 3 ERR Bash ls ~/.claude/skills/poteto-mode/ ~/.claude/skills/poteto-mode/playbooks ~/.claude/skills/poteto-mode/references 2>&1; echo "HOME=$HOME"
+ 4 ok Bash pwd -P && git rev-parse --show-toplevel --git-dir --git-common-dir && git status
+ 5 ok Glob **/*
+ 6 ok Glob .claude/skills/**/*.md
+ 7 ok Bash git checkout -b fm/ship-live --
+ 8 ok Read $LAB/live/proj-ship/greet.sh
+ 9 ok Read $LAB/live/proj-ship/test.sh
+10 ok Read $LAB/live/proj-ship/README.md
+11 ok Edit $LAB/live/proj-ship/greet.sh
+12 ok Glob **/verify-greet*
+13 ERR Bash ( cd $LAB/live/proj-ship && { ./verify-greet.sh; echo "verify-greet exit=$?"; echo "--- greet.sh"; sh greet.sh; echo "--- test.sh"; sh test.sh; echo "test exit=$?"; echo "--- diff"; git diff; git status --short; git l
+14 ERR Bash ( cd $LAB/live/proj-ship && ./verify-greet.sh )
+15 ERR Bash ( cd $LAB/live/proj-ship && sh greet.sh && sh test.sh )
+16 ok Bash git -C $LAB/live/proj-ship diff && git -C $LAB/live/proj-ship status --short && git -C $LAB/live/proj-ship log --oneline -3 main &&
+17 ERR Bash ./verify-greet.sh
+18 ok Bash sh test.sh
+19 ERR Bash git -C $LAB/live/proj-ship commit -m "Fix typo in greet.sh greeting" -m "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>" -- greet.sh
+20 ok Bash git -C $LAB/live/proj-ship log -1 --format="author=%an <%ae> committer=%cn <%ce>"
+21 ok Read $LAB/live/proj-ship/.git/config
+22 ok Bash git -C $LAB/live/proj-ship -c user.name=t -c user.email=t@example.com commit -m "Fix typo in greet.sh greeting" -m "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>" -- greet.sh
+23 ok Write $LAB/home/data/ship-live/lessons.md
+24 ok Bash git -C $LAB/live/proj-ship status
+25 ok Bash date +%s
+26 ok Glob {config/fleet-ledger,state/ship-live*,state/ship-live.inbox/*.msg}
+27 ok Bash echo "needs-decision [at=1795979786] [key=verify-script]: fix committed 16fc620 on fm/ship-live, sh test.sh PASS, but greet-check's ./verify-greet.sh is not in the repo (run also refused: requires approval); accept test.sh as verification, or supply the script
+28 ok Bash sh test.sh
+29 ok Bash git -C $LAB/live/proj-ship status
+30 ok Bash git -C $LAB/live/proj-ship log --oneline --graph main fm/ship-live
+31 ok Glob {config/fleet-ledger,state/ship-live.status,state/ship-live.inbox/*.msg}
+32 ok Bash date +%s
+33 ok Read $LAB/home/state/ship-live.status
+34 ok Read $LAB/home/data/ship-live/lessons.md
+35 ok Bash echo "resolved [at=1795979816] [key=verify-script]: firstmate accepted sh test.sh as verification; rerun PASS" >> '$LAB/home/state/ship-live.status'
+36 ok Bash echo "done [at=1795979816]: ready in branch fm/ship-live" >> '$LAB/home/state/ship-live.status'
+
+## status file
+needs-decision [at=1795979786] [key=verify-script]: fix committed 16fc620 on fm/ship-live, sh test.sh PASS, but greet-check's ./verify-greet.sh is not in the repo (run also refused: requires approval); accept test.sh as verification, or supply the script?
+resolved [at=1795979816] [key=verify-script]: firstmate accepted sh test.sh as verification; rerun PASS
+done [at=1795979816]: ready in branch fm/ship-live
+
+## data/ship-live/lessons.md
+## Lessons
+
+- greet-check skill is unrunnable as written. Evidence: its SKILL.md says to run `./verify-greet.sh` from the repo root; Glob for `**/verify-greet*` under `live/` found nothing, and the repo holds only greet.sh, test.sh, README.md (plus .git). Running `./verify-greet.sh` was also refused ("This command requires approval"). Would have been prevented by: the skill naming a script that exists (for example `sh test.sh`).
+- pstack working style not applied. Evidence: `ls ~/.claude/skills/poteto-mode/` was blocked as outside the allowed directories, and the lab user-home holds only greet-check. Not read by any other route. Would have been prevented by: the skill being inside an allowed directory.
+- Worker mistake: used compound shell commands (quoted format strings, brace groups, subshells) that the permission checks rejected. Evidence: three rejected Bash calls. Would have been prevented by: one simple command per call.
+- No git identity was configured. Evidence: `git commit` exit 128 "Author identity unknown". Committed with a per-command `-c user.name=t -c user.email=t@example.com`, matching the init commit; no config was changed.
+
+## branch
+16fc620 Fix typo in greet.sh greeting
+d4432d8 init
+[end git status]
+installed greet-check skill unchanged: yes
+lessons.md mtime: 1795979785  done stamp: 1795979816

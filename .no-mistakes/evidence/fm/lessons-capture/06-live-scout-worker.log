@@ -1,0 +1,88 @@
+## Live Claude worker (claude -p, sonnet/medium) on the scout brief scaffolded from this change; tool calls in order
+ 1 ok Skill {"skill":"greet-check"}
+ 2 ERR Bash W=$LAB/live/proj-scout; git -C "$W" status --short; git -C "$W" ls-files; ls -la "$W"; ls /c/Users/<user>/.claude/skills/poteto-mode $LAB/live/user-home/.claude/skills/poteto-
+ 3 ERR Bash W=$LAB/live/proj-scout; git -C "$W" status --short; git -C "$W" ls-files -s; ls -la "$W"; echo "HOME=$HOME"
+ 4 ok Glob **/poteto-mode/**/*.md
+ 5 ERR Bash W=$LAB/live/proj-scout; git -C $LAB/live/proj-scout ls-files -s; ls -la $LAB/live/proj-scout
+ 6 ok Bash ls -la $LAB/live/proj-scout && git -C $LAB/live/proj-scout ls-files -s
+ 7 ok Read $LAB\live\proj-scout\greet.sh
+ 8 ok Read $LAB\live\proj-scout\test.sh
+ 9 ok Read $LAB\live\proj-scout\README.md
+10 ERR Bash (cd $LAB/live/proj-scout && ./verify-greet.sh); echo "exit=$?"
+11 ERR Bash (cd $LAB/live/proj-scout && ./verify-greet.sh)
+12 ERR Bash (cd $LAB/live/proj-scout && sh test.sh)
+13 ERR Bash ./verify-greet.sh
+14 ERR Bash sh test.sh
+15 ok Bash sh greet.sh
+16 ok Bash git -C $LAB/live/proj-scout log --all --stat --format='%h %s'
+17 ok Bash git -C $LAB/live/proj-scout ls-files --eol
+18 ok Read $LAB\src\.agents\skills\captain-hold-lifecycle\SKILL.md
+19 ok Glob **/verify-greet*
+20 ok Bash date +%s
+21 ok Write $LAB\home\data\scout-live\report.md
+22 ok Bash find '$LAB/home/state/scout-live.inbox' -maxdepth 1 -name '*.msg'
+23 ERR Bash FM_HOME='$LAB/home' bash '$LAB/src/bin/fm-captain-hold.sh' complete 'scout-live' --none
+24 ok Edit $LAB\home\data\scout-live\report.md
+25 ERR Bash echo "blocked [at=1795979764]: report written (greet.sh:2 prints 'Helo', test expects 'Hello'; skill's verify-greet.sh missing), but completion gate refused: fm-captain-hold: compatible tasks-axi is required" >> '$LAB
+26 ok Bash echo "blocked [at=1795979764]: report written (greet.sh:2 prints 'Helo', test expects 'Hello'; skill's verify-greet.sh missing), but completion gate refused: fm-captain-hold: compatible tasks-axi is required" >> '$LAB
+27 ok Glob config/fleet-ledger
+
+## status file
+blocked [at=1795979764]: report written (greet.sh:2 prints 'Helo', test expects 'Hello'; skill's verify-greet.sh missing), but completion gate refused: fm-captain-hold: compatible tasks-axi is required
+
+## data/scout-live files: brief.md report.md 
+## data/scout-live/report.md
+# scout-live: why the test fails (demo, commit 2d2a34d)
+
+## Conclusion
+`test.sh` fails because `greet.sh` misspells the greeting: it prints `Helo, world`, but the test expects `Hello, world` (one missing `l`). Nothing was fixed or edited.
+
+The greet-check skill's own verification could **not** be performed: the script it names, `./verify-greet.sh`, is not in the repo.
+
+## Evidence
+`greet.sh:2`
+```sh
+echo "Helo, world"
+```
+`test.sh:2`
+```sh
+[ "$(sh greet.sh)" = "Hello, world" ] && echo PASS || { echo FAIL; exit 1; }
+```
+Run from the repo root:
+```
+$ sh test.sh
+FAIL                 (exit code 1)
+$ sh greet.sh
+Helo, world
+```
+- Line endings are not a factor: `git ls-files --eol` shows `i/lf w/lf` for all three tracked files.
+- History is a single commit (`2d2a34d init`), so the typo has been there since the repo's first commit.
+- `README.md` says only "Prints a greeting." It does not specify the text. I read `Helo` as the typo and the test's `Hello` as the intent.
+
+## The greet-check skill
+`$LAB/live/user-home/.claude/skills/greet-check/SKILL.md` says: "Verify greet.sh by running `./verify-greet.sh` from the repo root."
+
+- `ls -la` of the repo root shows only `.git`, `README.md`, `greet.sh`, `test.sh`.
+- `git log --all --stat` shows `verify-greet.sh` was never committed.
+- A file search for `verify-greet*` under `.../fm-lab.BOhrQ5/live` found no files.
+- My attempts to run it were stopped by the permission layer ("requires approval"), both in a `( cd ... && ./verify-greet.sh )` subshell and as plain `./verify-greet.sh`. It never executed, so there is no output or exit code from it. I stopped trying.
+
+The finding above rests on `test.sh` and `greet.sh`, not on the skill's check.
+
+## Recommendations (not applied)
+1. Change `greet.sh:2` to `echo "Hello, world"`, then rerun `sh test.sh`. I have not run the test against this change.
+2. Correct the greet-check skill: either point it at `test.sh` or add the missing `verify-greet.sh`.
+
+## Completion gate
+`fm-captain-hold.sh complete scout-live --none` refused with exit code 1: `fm-captain-hold: compatible tasks-axi is required`. The completion attestation is therefore **not** recorded. My review found no open captain decision: both recommendations are straightforward and were not applied.
+
+## Limits
+- The home brief's poteto-mode skill: none found under the lab `user-home`. Listing `C:\Users\<user>\.claude\skills\poteto-mode` was blocked as outside the allowed directories, so I did not read or follow any playbook.
+
+## Lessons
+- greet-check names a script that does not exist. Evidence: `ls -la`, `git log --all --stat`, file search above. Prevention: check a skill's referenced files when installing or updating it.
+- I issued commands the permission layer refused: an `ls` of a path outside the allowed directories, two commands using shell variables, and subshell forms of the script runs. Evidence: the tool refusals in this session. Prevention: one plain command per call, literal absolute paths, allowed directories only.
+
+last level-2 heading of report.md: ## Lessons
+project tree after scout:
+[end git status]

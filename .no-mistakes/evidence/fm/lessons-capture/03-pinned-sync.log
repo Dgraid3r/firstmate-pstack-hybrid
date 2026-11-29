@@ -1,0 +1,75 @@
+## Scenario: improvement-pass sync, run exactly as docs step 3 says, against the real upstream
+repo=https://github.com/cursor/plugins
+commit=b7b93c36be9bcc36a74db438e0fd385d660bc559
+version=0.15.48
+$ bin/fm-sync-pstack.sh --no-install b7b93c36be9bcc36a74db438e0fd385d660bc559
+synced skills/ to upstream b7b93c36be9bcc36a74db438e0fd385d660bc559 (pstack 0.15.48), 7 patch(es) applied
+exit=0
+git status after sync (empty = nothing but a clean reapply):
+[end status]
+machine-level install touched? fakehome entries: 0
+## Adversarial A: hand-edit an upstream skill file with no patch, then sync
+synced skills/ to upstream b7b93c36be9bcc36a74db438e0fd385d660bc559 (pstack 0.15.48), 7 patch(es) applied
+occurrences of direct edit after sync: 0
+[end status]
+
+## Scenario: skill-text fix via 'To change an edit' (steps 1-4), plus the direct-edit exception
+1) sync and commit: tree already clean at pinned commit
+2) edit skills/
+3) git add -N skills/poteto-mode/playbooks/zz-lesson-note.md
+4) git diff -- skills/poteto-mode/playbooks/bug-fix.md skills/poteto-mode/playbooks/zz-lesson-note.md > patches/pstack/0008-lesson.patch
+diff --git a/skills/poteto-mode/playbooks/bug-fix.md b/skills/poteto-mode/playbooks/bug-fix.md
+index 0e9e734..e3a7172 100644
+--- a/skills/poteto-mode/playbooks/bug-fix.md
++++ b/skills/poteto-mode/playbooks/bug-fix.md
+@@ -13,3 +13,4 @@ Be scientific. Every shipped line traces to runtime evidence. Belt-and-suspender
+ 6. Run **Opening a PR**.
+ 
+ **Reply:** what was broken, root cause, fix, how you verified. Paste failing-then-passing repro output verbatim.
++LESSON-FIX-PATCHED
+diff --git a/skills/poteto-mode/playbooks/zz-lesson-note.md b/skills/poteto-mode/playbooks/zz-lesson-note.md
+new file mode 100644
+index 0000000..36910c6
+--- /dev/null
++++ b/skills/poteto-mode/playbooks/zz-lesson-note.md
+@@ -0,0 +1,2 @@
++# note
++LESSON-NEW-FILE
+committed
+re-run pinned sync:
+synced skills/ to upstream b7b93c36be9bcc36a74db438e0fd385d660bc559 (pstack 0.15.48), 8 patch(es) applied
+exit=0
+LESSON-FIX-PATCHED in skills/poteto-mode/playbooks/bug-fix.md: 1
+LESSON-NEW-FILE in skills/poteto-mode/playbooks/zz-lesson-note.md: 1
+LESSON-FIX-EXCEPTION in skills/poteto-mode/references/claude-code.md: 1
+ M docs/documentation-audiences.json
+[end status]
+
+## Adversarial B: put an excepted path into a patch (docs say never)
+fm-sync-pstack: patches/pstack/0009-bad.patch no longer applies to upstream b7b93c36be9bcc36a74db438e0fd385d660bc559 (error: skills/poteto-mode/references/claude-code.md: No such file or directory). skills/ was not changed. Rework that patch against this upstream commit, or sync an older REF.
+exit=1
+ M docs/documentation-audiences.json
+[end status]
+
+## Adversarial C: the same sync WITHOUT the pinned commit (what the doc steers away from)
+synced skills/ to upstream 4d5593ed7f5d978ab643800443aad3d8c131d289 (pstack 0.15.49), 8 patch(es) applied
+exit=0
+commit=4d5593ed7f5d978ab643800443aad3d8c131d289
+files changed versus the improvement commit: 17
+ M docs/documentation-audiences.json
+ M skills/.pstack-upstream
+ M skills/poteto-help/SKILL.md
+ M skills/statechart/SKILL.md
+ M skills/statechart/references/render.md
+ M skills/statechart/scripts/statechart.ts
+ M skills/statechart/scripts/test/pipeline.test.ts
+ M skills/statechart/scripts/worker.ts
+?? skills/statechart/scripts/lean/
+?? skills/statechart/scripts/test/lean-attribute.test.ts
+?? skills/statechart/scripts/test/lean-cli.test.ts
+?? skills/statechart/scripts/test/lean-corpus/
+?? skills/statechart/scripts/test/lean-deps.test.ts
+?? skills/statechart/scripts/test/lean-live.test.ts
+?? skills/statechart/scripts/test/lean-render.test.ts
+
+fakehome entries after all runs: 0

@@ -1,0 +1,50 @@
+## Scenario: existing home with the base-commit include is upgraded as docs 'Improve' step 5 / 'Update' describe
+
+=== home $LAB/up ===
+$ installer, old include still in place
+linked 0, already linked 60, conflicts 0, into $LAB/skills
+agents: installed 0, already installed 3, conflicts 0, into $LAB/agents
+conflict brief-include.md: $LAB/up/config/brief-include.md exists and differs from templates/brief-include.pstack.md (use --force to back it up and replace it)
+exit=1
+brief scaffolded now has Lessons rule lines: 0
+$ mv config/brief-include.md config/brief-include.md.old && re-run installer (no --force)
+linked 0, already linked 60, conflicts 0, into $LAB/skills
+agents: installed 0, already installed 3, conflicts 0, into $LAB/agents
+install  brief-include.md into $LAB/up/config
+exit=0
+new brief's Lessons rules:
+Before the final done status, write a `## Lessons` section.
+Scout task: end the data/<task-id>/report.md this brief names with that section.
+Ship task: write that section to lessons.md in the data/<task-id>/ directory this brief names for proof and scratch output.
+List each mistake you or the skills caused, the evidence (command, file, or finding id), and the skill or rule that would have prevented it, or write "none".
+Never edit an installed skill or agent, and never run /reflect or /correct, unless the Firstmate spec marks the task as the improvement pass.
+Every other section of this brief overrides this one.
+
+=== home $LAB/up-sm ===
+$ installer, old include still in place
+linked 0, already linked 60, conflicts 0, into $LAB/skills
+agents: installed 0, already installed 3, conflicts 0, into $LAB/agents
+conflict brief-include.md: $LAB/up-sm/config/brief-include.md exists and differs from templates/brief-include.pstack.md (use --force to back it up and replace it)
+install  crew-dispatch.json into $LAB/up-sm/config
+exit=1
+brief scaffolded now has Lessons rule lines: 0
+$ mv config/brief-include.md config/brief-include.md.old && re-run installer (no --force)
+linked 0, already linked 60, conflicts 0, into $LAB/skills
+agents: installed 0, already installed 3, conflicts 0, into $LAB/agents
+install  brief-include.md into $LAB/up-sm/config
+exit=0
+new brief's Lessons rules:
+Before the final done status, write a `## Lessons` section.
+Scout task: end the data/<task-id>/report.md this brief names with that section.
+Ship task: write that section to lessons.md in the data/<task-id>/ directory this brief names for proof and scratch output.
+List each mistake you or the skills caused, the evidence (command, file, or finding id), and the skill or rule that would have prevented it, or write "none".
+Never edit an installed skill or agent, and never run /reflect or /correct, unless the Firstmate spec marks the task as the improvement pass.
+Every other section of this brief overrides this one.
+
+## new skill needs an installer re-run (docs step 5)
+before re-run: not installed
+link     zz-new-skill
+linked 1, already linked 60, conflicts 0, into $LAB/skills
+after re-run: SKILL.md
+## linked skill picks up an in-place edit with no reinstall (docs guardrail: update reaches running workers)
+installed copy last line: EDITED-AFTER-INSTALL
