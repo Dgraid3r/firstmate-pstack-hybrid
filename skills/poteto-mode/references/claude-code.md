@@ -41,7 +41,7 @@ Every panel member is a Claude model. Treat panel agreement as a weaker signal t
 - `control-cli`, `control-ui` (cursor-team-kit). Use the `run` skill to launch and drive the app. Use the browser tools (Claude in Chrome, Playwright) for web UIs.
 - `create-skill` (Cursor built-in). Use the `skill-creator` skill plus `playbooks/authoring-a-skill.md`.
 - Bugbot and the agentic security review are Cursor services. Apply `references/bugbot-triage.md` to whatever reviewer comments instead: GitHub reviews, no-mistakes findings, CI annotations.
-- `make-bot-ui` builds a page whose local server POSTs to a Cursor webhook routine, created with `update_state` target `routine`. Claude Code has no webhook-triggered routine, so the skill is unavailable here. Do not substitute `schedule`, which only runs on a cron or a set time.
+- `make-bot-ui` does not work here as written. It creates a Cursor webhook routine through `update_state` (target `routine`) and requests the sender key through `SendToUser`, and neither exists in Claude Code. Claude Code routines have their own API trigger with a different request contract (see https://code.claude.com/docs/en/routines), so using the skill here means porting it.
 
 ## Delivery
 
