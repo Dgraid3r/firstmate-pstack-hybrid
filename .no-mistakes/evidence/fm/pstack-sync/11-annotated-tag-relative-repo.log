@@ -1,0 +1,3 @@
+# Annotated tag + relative --repo path (local mirror holding the real upstream commit)
+tag object: 7c365ccb721dc805b89a1d29518cef514fd70b90   tagged commit: b7b93c36be9bcc36a74db438e0fd385d660bc559
+$ bin/fm-sync-pstack.sh --no-install --repo mirror lab-v1

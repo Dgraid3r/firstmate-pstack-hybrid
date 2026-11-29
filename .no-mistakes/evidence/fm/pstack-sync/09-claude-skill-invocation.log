@@ -1,0 +1,47 @@
+# Real Claude Code 2.1.332 (Claude Code) , model haiku, -p, --setting-sources project, skills loaded with --plugin-dir from three disposable copies, only the Skill tool enabled
+# synced = skills/ produced by bin/fm-sync-pstack.sh on target; base = f9c1868c skills/; prefix = 47547027 skills/ (sync before the keep-model-invocable fix)
+
+== explicit Skill tool calls: base
+CALL   Skill pslab:unslop
+RESULT is_error=false Launching skill: pslab:unslop
+CALL   Skill pslab:typescript-best-practices
+RESULT is_error=false Launching skill: pslab:typescript-best-practices
+CALL   Skill pslab:how
+RESULT is_error=false Launching skill: pslab:how
+CALL   Skill pslab:why
+RESULT is_error=false Launching skill: pslab:why
+final: success DONE
+
+== explicit Skill tool calls: prefix
+CALL   Skill pslab:unslop
+RESULT is_error=true <tool_use_error>Skill pslab:unslop cannot be used with Skill tool due to disable-model-invocation. Ask the user to run /pslab:unslop themsel
+CALL   Skill pslab:typescript-best-practices
+RESULT is_error=true <tool_use_error>Skill pslab:typescript-best-practices cannot be used with Skill tool due to disable-model-invocation. Ask the user to run /p
+CALL   Skill pslab:how
+RESULT is_error=true <tool_use_error>Skill pslab:how cannot be used with Skill tool due to disable-model-invocation. Ask the user to run /pslab:how themselves — 
+CALL   Skill pslab:why
+RESULT is_error=true <tool_use_error>Skill pslab:why cannot be used with Skill tool due to disable-model-invocation. Ask the user to run /pslab:why themselves — 
+final: success DONE
+
+== explicit Skill tool calls: synced
+CALL   Skill pslab:unslop
+RESULT is_error=false Launching skill: pslab:unslop
+CALL   Skill pslab:typescript-best-practices
+RESULT is_error=false Launching skill: pslab:typescript-best-practices
+CALL   Skill pslab:how
+RESULT is_error=true <tool_use_error>Skill pslab:how cannot be used with Skill tool due to disable-model-invocation. Ask the user to run /pslab:how themselves — 
+CALL   Skill pslab:why
+RESULT is_error=true <tool_use_error>Skill pslab:why cannot be used with Skill tool due to disable-model-invocation. Ask the user to run /pslab:why themselves — 
+final: success DONE
+
+== natural request (skill not named): Rewrite this paragraph so it no longer reads as AI-written: "In today's fast-paced digital landscape, it's not just about shipping code - it's about delving into a rich tapestry of seamless, robust solutions that truly empower teams."
+CALL   Skill pslab:unslop
+RESULT is_error=false Launching skill: pslab:unslop
+final: success Shipping code is only part of the job. The software also has to be reliable, and it has to help the team that uses it do its work.
+
+== natural request (skill not named): I'm about to edit the TypeScript file src/user.ts to add a discriminated union for a user's login state. Load whatever guidance applies, then show the type.
+CALL   Skill pslab:typescript-best-practices
+RESULT is_error=false Launching skill: pslab:typescript-best-practices
+final: success I loaded the `pslab:typescript-best-practices` guidance, but I couldn't open `src/user.ts`. My only tool here is the Skill loader, so I can't read or edit files in this session. I can't show you the existing type.
+
+Here's a draft for the login-state union, following the skill's rules. Check it again

@@ -1,0 +1,5 @@
+# bin/fm-doc-audience-check.sh run on the sync-produced fixture repo (Linux container, which has python)
+# .claude/skills restored to the tracked symlink: tar on Git Bash had materialised it as a directory copy in the fixture
+content diff of synced skills/ and inventory vs the fixture commit of the target: 0 files
+fm-doc-audience-check: ok surfaces=274 local_links=1345
+[exit 0]

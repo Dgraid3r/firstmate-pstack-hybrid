@@ -1,0 +1,10 @@
+# Take the newest upstream (default REF = HEAD of github.com/cursor/plugins)
+b7b93c36be9bcc36a74db438e0fd385d660bc559	HEAD
+$ bin/fm-sync-pstack.sh --no-install
+synced skills/ to upstream b7b93c36be9bcc36a74db438e0fd385d660bc559 (pstack 0.15.48), 7 patch(es) applied
+[exit 0]
+tree hash before=e01784605fce1a07f38bb81ec70fb6cc91e04e05 after=e01784605fce1a07f38bb81ec70fb6cc91e04e05; changed files: 0
+repo=https://github.com/cursor/plugins
+commit=b7b93c36be9bcc36a74db438e0fd385d660bc559
+version=0.15.48
+leftovers: 0

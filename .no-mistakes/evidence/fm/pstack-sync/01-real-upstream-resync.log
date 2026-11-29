@@ -1,0 +1,617 @@
+# Disposable Windows-style checkout (core.autocrlf=true, core.filemode=false) of target 01e23221.
+# Upstream-executable files first committed as 100644 so the sync has to restore the mode.
+--- modes before sync
+100644 skills/poteto-mode/scripts/watch-pr/watch-pr
+100644 skills/poteto-mode/scripts/worktree-audit.sh
+100644 skills/show-me-your-work/scripts/log.sh
+100644 skills/statechart/scripts/statechart
+100644 skills/statechart/scripts/test/java.ts
+
+$ HOME=<lab>/home FM_HOME=<lab>/fmhome bin/fm-sync-pstack.sh b7b93c36be9bcc36a74db438e0fd385d660bc559   # real github.com/cursor/plugins, default installer
+synced skills/ to upstream b7b93c36be9bcc36a74db438e0fd385d660bc559 (pstack 0.15.48), 7 patch(es) applied
+link     architect
+link     arena
+link     automate-me
+link     benchmark-checklist
+link     blast-radius
+link     bro
+link     correct
+link     create-formal-verification-skill
+link     create-verification-skill
+link     figure-it-out
+link     how
+link     in-your-own-words
+link     interrogate
+link     ketchup-video
+link     ketchup
+link     maintain-formal-verification-skill
+link     maintain-verification-skill
+link     make-bot-ui
+link     no-comments
+link     poteto-help
+link     poteto-mode
+link     principle-attack-the-premise
+link     principle-boundary-discipline
+link     principle-build-the-lever
+link     principle-encode-lessons-in-structure
+link     principle-exhaust-the-design-space
+link     principle-experience-first
+link     principle-explain-the-number
+link     principle-fix-root-causes
+link     principle-foundational-thinking
+link     principle-guard-the-context-window
+link     principle-laziness-protocol
+link     principle-make-operations-idempotent
+link     principle-migrate-callers-then-delete-legacy-apis
+link     principle-minimize-reader-load
+link     principle-model-the-domain
+link     principle-never-block-on-the-human
+link     principle-outcome-oriented-execution
+link     principle-prove-it-works
+link     principle-redesign-from-first-principles
+link     principle-separate-before-serializing-shared-state
+link     principle-sequence-verifiable-units
+link     principle-subtract-before-you-add
+link     principle-test-behavior-not-implementation
+link     principle-type-system-discipline
+link     recall
+link     reflect
+link     reframe
+link     setup-pstack
+link     sharpen
+link     show-me-your-work
+link     statechart
+link     stow
+link     swarm
+link     tdd
+link     teach
+link     technical-writing
+link     typescript-best-practices
+link     unslop
+link     why
+linked 60, already linked 0, conflicts 0, into <lab>/home/.claude/skills
+link     agent fm-builder.md
+link     agent fm-planner.md
+link     agent fm-safety.md
+agents: installed 3, already installed 0, conflicts 0, into <lab>/home/.claude/agents
+install  brief-include.md into <lab>/fmhome/config
+install  crew-dispatch.json into <lab>/fmhome/config
+[exit 0]
+--- git status after sync (index vs HEAD, then worktree vs index)
+$ git status --porcelain
+ M docs/documentation-audiences.json
+ M skills/.pstack-upstream
+ M skills/architect/SKILL.md
+ M skills/arena/SKILL.md
+ M skills/automate-me/SKILL.md
+ M skills/benchmark-checklist/SKILL.md
+ M skills/blast-radius/SKILL.md
+ M skills/bro/SKILL.md
+ M skills/correct/SKILL.md
+ M skills/create-formal-verification-skill/SKILL.md
+ M skills/create-verification-skill/SKILL.md
+ M skills/create-verification-skill/references/feature-map-example/README.md
+ M skills/create-verification-skill/references/feature-map-example/create-note.md
+ M skills/create-verification-skill/references/feature-map-example/search.md
+ M skills/figure-it-out/SKILL.md
+ M skills/how/SKILL.md
+ M skills/in-your-own-words/SKILL.md
+ M skills/interrogate/SKILL.md
+ M skills/ketchup-video/SKILL.md
+ M skills/ketchup/SKILL.md
+ M skills/maintain-formal-verification-skill/SKILL.md
+ M skills/maintain-verification-skill/SKILL.md
+ M skills/make-bot-ui/SKILL.md
+ M skills/no-comments/SKILL.md
+ M skills/poteto-help/SKILL.md
+ M skills/poteto-help/references/prompting.md
+ M skills/poteto-help/references/recipes.md
+ M skills/poteto-mode/SKILL.md
+ M skills/poteto-mode/playbooks/authoring-a-skill.md
+ M skills/poteto-mode/playbooks/autonomous-run.md
+ M skills/poteto-mode/playbooks/autopilot-full.md
+ M skills/poteto-mode/playbooks/autopilot-stack.md
+ M skills/poteto-mode/playbooks/babysit.md
+ M skills/poteto-mode/playbooks/bug-fix.md
+ M skills/poteto-mode/playbooks/eval.md
+ M skills/poteto-mode/playbooks/feature.md
+ M skills/poteto-mode/playbooks/hillclimb.md
+ M skills/poteto-mode/playbooks/investigation.md
+ M skills/poteto-mode/playbooks/multi-phase-plan.md
+ M skills/poteto-mode/playbooks/opening-a-pr.md
+ M skills/poteto-mode/playbooks/pause-safely.md
+ M skills/poteto-mode/playbooks/perf-issue.md
+ M skills/poteto-mode/playbooks/prototype.md
+ M skills/poteto-mode/playbooks/refactoring.md
+ M skills/poteto-mode/playbooks/runtime-forensics.md
+ M skills/poteto-mode/playbooks/session-pickup.md
+ M skills/poteto-mode/playbooks/shipping.md
+ M skills/poteto-mode/playbooks/trace-forensics.md
+ M skills/poteto-mode/playbooks/visual-parity.md
+ M skills/poteto-mode/playbooks/worktree-cleanup.md
+ M skills/poteto-mode/references/bugbot-triage.md
+ M skills/poteto-mode/scripts/bootstrap.ts
+ M skills/poteto-mode/scripts/bun.lock
+ M skills/poteto-mode/scripts/package.json
+ M skills/poteto-mode/scripts/watch-pr/cli.test.ts
+ M skills/poteto-mode/scripts/watch-pr/cli.ts
+ M skills/poteto-mode/scripts/watch-pr/fakes.test-helper.ts
+ M skills/poteto-mode/scripts/watch-pr/github.test.ts
+ M skills/poteto-mode/scripts/watch-pr/github.ts
+ M skills/poteto-mode/scripts/watch-pr/policy.test.ts
+ M skills/poteto-mode/scripts/watch-pr/policy.ts
+ M skills/poteto-mode/scripts/watch-pr/render.ts
+ M skills/poteto-mode/scripts/watch-pr/tsconfig.json
+ M skills/poteto-mode/scripts/watch-pr/types.compile.ts
+ M skills/poteto-mode/scripts/watch-pr/types.ts
+M  skills/poteto-mode/scripts/watch-pr/watch-pr
+M  skills/poteto-mode/scripts/worktree-audit.sh
+ M skills/poteto-mode/worker.md
+ M skills/principle-attack-the-premise/SKILL.md
+ M skills/principle-boundary-discipline/SKILL.md
+ M skills/principle-build-the-lever/SKILL.md
+ M skills/principle-encode-lessons-in-structure/SKILL.md
+ M skills/principle-exhaust-the-design-space/SKILL.md
+ M skills/principle-experience-first/SKILL.md
+ M skills/principle-explain-the-number/SKILL.md
+ M skills/principle-fix-root-causes/SKILL.md
+ M skills/principle-foundational-thinking/SKILL.md
+ M skills/principle-guard-the-context-window/SKILL.md
+ M skills/principle-laziness-protocol/SKILL.md
+ M skills/principle-make-operations-idempotent/SKILL.md
+ M skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md
+ M skills/principle-minimize-reader-load/SKILL.md
+ M skills/principle-model-the-domain/SKILL.md
+ M skills/principle-never-block-on-the-human/SKILL.md
+ M skills/principle-outcome-oriented-execution/SKILL.md
+ M skills/principle-prove-it-works/SKILL.md
+ M skills/principle-redesign-from-first-principles/SKILL.md
+ M skills/principle-separate-before-serializing-shared-state/SKILL.md
+ M skills/principle-sequence-verifiable-units/SKILL.md
+ M skills/principle-subtract-before-you-add/SKILL.md
+ M skills/principle-test-behavior-not-implementation/SKILL.md
+ M skills/principle-type-system-discipline/SKILL.md
+ M skills/recall/SKILL.md
+ M skills/reflect/SKILL.md
+ M skills/reframe/SKILL.md
+ M skills/setup-pstack/SKILL.md
+ M skills/sharpen/SKILL.md
+ M skills/show-me-your-work/SKILL.md
+ M skills/show-me-your-work/references/decision-log-template.tsv
+M  skills/show-me-your-work/scripts/log.sh
+ M skills/statechart/SKILL.md
+ M skills/statechart/references/render.md
+ M skills/statechart/scripts/backends/cfg.ts
+ M skills/statechart/scripts/backends/mermaid.ts
+ M skills/statechart/scripts/backends/plain-text.ts
+ M skills/statechart/scripts/backends/report.ts
+ M skills/statechart/scripts/frontends/config.ts
+ M skills/statechart/scripts/frontends/dot.ts
+ M skills/statechart/scripts/frontends/marks.ts
+ M skills/statechart/scripts/frontends/messages.ts
+ M skills/statechart/scripts/frontends/spec.ts
+ M skills/statechart/scripts/frontends/trace.ts
+ M skills/statechart/scripts/frontends/value.ts
+ M skills/statechart/scripts/frontends/verdict.ts
+ M skills/statechart/scripts/frontends/view.ts
+ M skills/statechart/scripts/ir.ts
+ M skills/statechart/scripts/janitor.ts
+ M skills/statechart/scripts/kill.ts
+ M skills/statechart/scripts/package.json
+ M skills/statechart/scripts/passes/annotate.ts
+ M skills/statechart/scripts/passes/label.ts
+ M skills/statechart/scripts/passes/lift.ts
+ M skills/statechart/scripts/passes/loop-check.ts
+ M skills/statechart/scripts/passes/paths.ts
+ M skills/statechart/scripts/passes/reach.ts
+ M skills/statechart/scripts/passes/region-check.ts
+ M skills/statechart/scripts/passes/regions.ts
+ M skills/statechart/scripts/pipeline.ts
+ M skills/statechart/scripts/run.ts
+M  skills/statechart/scripts/statechart
+ M skills/statechart/scripts/statechart.ts
+ M skills/statechart/scripts/test/ConfigOracle.java
+ M skills/statechart/scripts/test/chart.test.ts
+ M skills/statechart/scripts/test/charts/Braces.mmd
+ M skills/statechart/scripts/test/charts/Escapes.mmd
+ M skills/statechart/scripts/test/charts/Phases.mmd
+ M skills/statechart/scripts/test/cli.test.ts
+ M skills/statechart/scripts/test/config-fuzz.test.ts
+ M skills/statechart/scripts/test/corpus.test.ts
+ M skills/statechart/scripts/test/corpus/Counter/ChartRun.out
+ M skills/statechart/scripts/test/corpus/Counter/Counter.cfg
+ M skills/statechart/scripts/test/corpus/Counter/Counter.tla
+ M skills/statechart/scripts/test/corpus/Counter/chart.mmd
+ M skills/statechart/scripts/test/corpus/Counter/graph.dot
+ M skills/statechart/scripts/test/corpus/Counter/report.md
+ M skills/statechart/scripts/test/corpus/Counter/sany.out
+ M skills/statechart/scripts/test/corpus/Counter/verdict-1.out
+ M skills/statechart/scripts/test/corpus/CounterAction/ChartRun.out
+ M skills/statechart/scripts/test/corpus/CounterAction/CounterAction.cfg
+ M skills/statechart/scripts/test/corpus/CounterAction/CounterAction.tla
+ M skills/statechart/scripts/test/corpus/CounterAction/chart.mmd
+ M skills/statechart/scripts/test/corpus/CounterAction/graph.dot
+ M skills/statechart/scripts/test/corpus/CounterAction/report.md
+ M skills/statechart/scripts/test/corpus/CounterAction/sany.out
+ M skills/statechart/scripts/test/corpus/CounterAction/verdict-1.exit
+ M skills/statechart/scripts/test/corpus/CounterAction/verdict-1.out
+ M skills/statechart/scripts/test/corpus/CounterAction/verdict-2.exit
+ M skills/statechart/scripts/test/corpus/CounterAction/verdict-2.out
+ M skills/statechart/scripts/test/corpus/CounterAction/verdict-3.out
+ M skills/statechart/scripts/test/corpus/CounterDeadlock/ChartRun.out
+ M skills/statechart/scripts/test/corpus/CounterDeadlock/CounterDeadlock.cfg
+ M skills/statechart/scripts/test/corpus/CounterDeadlock/CounterDeadlock.tla
+ M skills/statechart/scripts/test/corpus/CounterDeadlock/chart.mmd
+ M skills/statechart/scripts/test/corpus/CounterDeadlock/graph.dot
+ M skills/statechart/scripts/test/corpus/CounterDeadlock/report.md
+ M skills/statechart/scripts/test/corpus/CounterDeadlock/sany.out
+ M skills/statechart/scripts/test/corpus/CounterDeadlock/verdict-1.exit
+ M skills/statechart/scripts/test/corpus/CounterDeadlock/verdict-1.out
+ M skills/statechart/scripts/test/corpus/CounterDeadlock/verdict-2.exit
+ M skills/statechart/scripts/test/corpus/CounterDeadlock/verdict-2.out
+ M skills/statechart/scripts/test/corpus/CounterFan/ChartRun.out
+ M skills/statechart/scripts/test/corpus/CounterFan/CounterFan.cfg
+ M skills/statechart/scripts/test/corpus/CounterFan/CounterFan.tla
+ M skills/statechart/scripts/test/corpus/CounterFan/chart.mmd
+ M skills/statechart/scripts/test/corpus/CounterFan/graph.dot
+ M skills/statechart/scripts/test/corpus/CounterFan/report.md
+ M skills/statechart/scripts/test/corpus/CounterFan/sany.out
+ M skills/statechart/scripts/test/corpus/CounterFan/verdict-1.exit
+ M skills/statechart/scripts/test/corpus/CounterFan/verdict-1.out
+ M skills/statechart/scripts/test/corpus/CounterFan/verdict-2.out
+ M skills/statechart/scripts/test/corpus/CounterGuard/ChartRun.exit
+ M skills/statechart/scripts/test/corpus/CounterGuard/ChartRun.out
+ M skills/statechart/scripts/test/corpus/CounterGuard/CounterGuard.cfg
+ M skills/statechart/scripts/test/corpus/CounterGuard/CounterGuard.tla
+ M skills/statechart/scripts/test/corpus/CounterGuard/chart.mmd
+ M skills/statechart/scripts/test/corpus/CounterGuard/graph.dot
+ M skills/statechart/scripts/test/corpus/CounterGuard/report.md
+ M skills/statechart/scripts/test/corpus/CounterGuard/sany.out
+ M skills/statechart/scripts/test/corpus/CounterGuard/verdict-1.exit
+ M skills/statechart/scripts/test/corpus/CounterGuard/verdict-1.out
+ M skills/statechart/scripts/test/corpus/CounterGuard/verdict-2.exit
+ M skills/statechart/scripts/test/corpus/CounterGuard/verdict-2.out
+ M skills/statechart/scripts/test/corpus/CounterInitPast/ChartRun.out
+ M skills/statechart/scripts/test/corpus/CounterInitPast/CounterInitPast.cfg
+ M skills/statechart/scripts/test/corpus/CounterInitPast/CounterInitPast.tla
+ M skills/statechart/scripts/test/corpus/CounterInitPast/chart.mmd
+ M skills/statechart/scripts/test/corpus/CounterInitPast/graph.dot
+ M skills/statechart/scripts/test/corpus/CounterInitPast/report.md
+ M skills/statechart/scripts/test/corpus/CounterInitPast/sany.out
+ M skills/statechart/scripts/test/corpus/CounterInitPast/verdict-1.exit
+ M skills/statechart/scripts/test/corpus/CounterInitPast/verdict-1.out
+ M skills/statechart/scripts/test/corpus/CounterInitPast/verdict-2.out
+ M skills/statechart/scripts/test/corpus/CounterInitPastHolds/ChartRun.out
+ M skills/statechart/scripts/test/corpus/CounterInitPastHolds/CounterInitPastHolds.cfg
+ M skills/statechart/scripts/test/corpus/CounterInitPastHolds/CounterInitPastHolds.tla
+ M skills/statechart/scripts/test/corpus/CounterInitPastHolds/chart.mmd
+ M skills/statechart/scripts/test/corpus/CounterInitPastHolds/graph.dot
+ M skills/statechart/scripts/test/corpus/CounterInitPastHolds/report.md
+ M skills/statechart/scripts/test/corpus/CounterInitPastHolds/sany.out
+ M skills/statechart/scripts/test/corpus/CounterInitPastHolds/verdict-1.out
+ M skills/statechart/scripts/test/corpus/CounterInstance/ChartRun.out
+ M skills/statechart/scripts/test/corpus/CounterInstance/CounterInstance.cfg
+ M skills/statechart/scripts/test/corpus/CounterInstance/CounterInstance.tla
+ M skills/statechart/scripts/test/corpus/CounterInstance/CounterSteps.tla
+ M skills/statechart/scripts/test/corpus/CounterInstance/chart.mmd
+ M skills/statechart/scripts/test/corpus/CounterInstance/graph.dot
+ M skills/statechart/scripts/test/corpus/CounterInstance/report.md
+ M skills/statechart/scripts/test/corpus/CounterInstance/sany.out
+ M skills/statechart/scripts/test/corpus/CounterInstance/verdict-1.exit
+ M skills/statechart/scripts/test/corpus/CounterInstance/verdict-1.out
+ M skills/statechart/scripts/test/corpus/CounterJump/ChartRun.out
+ M skills/statechart/scripts/test/corpus/CounterJump/CounterJump.cfg
+ M skills/statechart/scripts/test/corpus/CounterJump/CounterJump.tla
+ M skills/statechart/scripts/test/corpus/CounterJump/chart.mmd
+ M skills/statechart/scripts/test/corpus/CounterJump/graph.dot
+ M skills/statechart/scripts/test/corpus/CounterJump/report.md
+ M skills/statechart/scripts/test/corpus/CounterJump/sany.out
+ M skills/statechart/scripts/test/corpus/CounterJump/verdict-1.exit
+ M skills/statechart/scripts/test/corpus/CounterJump/verdict-1.out
+ M skills/statechart/scripts/test/corpus/CounterJump/verdict-2.out
+ M skills/statechart/scripts/test/corpus/CounterLoop/ChartRun.out
+ M skills/statechart/scripts/test/corpus/CounterLoop/CounterLoop.cfg
+ M skills/statechart/scripts/test/corpus/CounterLoop/CounterLoop.tla
+ M skills/statechart/scripts/test/corpus/CounterLoop/chart.mmd
+ M skills/statechart/scripts/test/corpus/CounterLoop/graph.dot
+ M skills/statechart/scripts/test/corpus/CounterLoop/report.md
+ M skills/statechart/scripts/test/corpus/CounterLoop/sany.out
+ M skills/statechart/scripts/test/corpus/CounterLoop/verdict-1.exit
+ M skills/statechart/scripts/test/corpus/CounterLoop/verdict-1.out
+ M skills/statechart/scripts/test/corpus/CounterOrder/ChartRun.out
+ M skills/statechart/scripts/test/corpus/CounterOrder/CounterOrder.cfg
+ M skills/statechart/scripts/test/corpus/CounterOrder/CounterOrder.tla
+ M skills/statechart/scripts/test/corpus/CounterOrder/chart.mmd
+ M skills/statechart/scripts/test/corpus/CounterOrder/graph.dot
+ M skills/statechart/scripts/test/corpus/CounterOrder/report.md
+ M skills/statechart/scripts/test/corpus/CounterOrder/sany.out
+ M skills/statechart/scripts/test/corpus/CounterOrder/verdict-1.exit
+ M skills/statechart/scripts/test/corpus/CounterOrder/verdict-1.out
+ M skills/statechart/scripts/test/corpus/CounterOrder/verdict-2.exit
+ M skills/statechart/scripts/test/corpus/CounterOrder/verdict-2.out
+ M skills/statechart/scripts/test/corpus/CounterRules/ChartRun.out
+ M skills/statechart/scripts/test/corpus/CounterRules/CounterRules.cfg
+ M skills/statechart/scripts/test/corpus/CounterRules/CounterRules.tla
+ M skills/statechart/scripts/test/corpus/CounterRules/Moves.tla
+ M skills/statechart/scripts/test/corpus/CounterRules/chart.mmd
+ M skills/statechart/scripts/test/corpus/CounterRules/graph.dot
+ M skills/statechart/scripts/test/corpus/CounterRules/report.md
+ M skills/statechart/scripts/test/corpus/CounterRules/sany.out
+ M skills/statechart/scripts/test/corpus/CounterRules/verdict-1.exit
+ M skills/statechart/scripts/test/corpus/CounterRules/verdict-1.out
+ M skills/statechart/scripts/test/corpus/CounterRules/verdict-2.exit
+ M skills/statechart/scripts/test/corpus/CounterRules/verdict-2.out
+ M skills/statechart/scripts/test/corpus/CounterRules/verdict-3.exit
+ M skills/statechart/scripts/test/corpus/CounterRules/verdict-3.out
+ M skills/statechart/scripts/test/corpus/CounterRules/verdict-4.out
+ M skills/statechart/scripts/test/corpus/CounterStart/ChartRun.out
+ M skills/statechart/scripts/test/corpus/CounterStart/CounterStart.cfg
+ M skills/statechart/scripts/test/corpus/CounterStart/CounterStart.tla
+ M skills/statechart/scripts/test/corpus/CounterStart/chart.mmd
+ M skills/statechart/scripts/test/corpus/CounterStart/graph.dot
+ M skills/statechart/scripts/test/corpus/CounterStart/report.md
+ M skills/statechart/scripts/test/corpus/CounterStart/sany.out
+ M skills/statechart/scripts/test/corpus/CounterStart/verdict-1.exit
+ M skills/statechart/scripts/test/corpus/CounterStart/verdict-1.out
+ M skills/statechart/scripts/test/corpus/CounterStart/verdict-2.out
+ M skills/statechart/scripts/test/corpus/CounterStop/ChartRun.out
+ M skills/statechart/scripts/test/corpus/CounterStop/CounterStop.cfg
+ M skills/statechart/scripts/test/corpus/CounterStop/CounterStop.tla
+ M skills/statechart/scripts/test/corpus/CounterStop/chart.mmd
+ M skills/statechart/scripts/test/corpus/CounterStop/graph.dot
+ M skills/statechart/scripts/test/corpus/CounterStop/report.md
+ M skills/statechart/scripts/test/corpus/CounterStop/sany.out
+ M skills/statechart/scripts/test/corpus/CounterStop/verdict-1.out
+ M skills/statechart/scripts/test/corpus/CounterTie/ChartRun.out
+ M skills/statechart/scripts/test/corpus/CounterTie/CounterTie.cfg
+ M skills/statechart/scripts/test/corpus/CounterTie/CounterTie.tla
+ M skills/statechart/scripts/test/corpus/CounterTie/chart.mmd
+ M skills/statechart/scripts/test/corpus/CounterTie/graph.dot
+ M skills/statechart/scripts/test/corpus/CounterTie/report.md
+ M skills/statechart/scripts/test/corpus/CounterTie/sany.out
+ M skills/statechart/scripts/test/corpus/CounterTie/verdict-1.exit
+ M skills/statechart/scripts/test/corpus/CounterTie/verdict-1.out
+ M skills/statechart/scripts/test/corpus/CounterTie/verdict-2.exit
+ M skills/statechart/scripts/test/corpus/CounterTie/verdict-2.out
+ M skills/statechart/scripts/test/corpus/CounterTie/verdict-3.exit
+ M skills/statechart/scripts/test/corpus/CounterTie/verdict-3.out
+ M skills/statechart/scripts/test/corpus/CounterTie/verdict-4.out
+ M skills/statechart/scripts/test/corpus/CounterTieInGraph/ChartRun.out
+ M skills/statechart/scripts/test/corpus/CounterTieInGraph/CounterTieInGraph.cfg
+ M skills/statechart/scripts/test/corpus/CounterTieInGraph/CounterTieInGraph.tla
+ M skills/statechart/scripts/test/corpus/CounterTieInGraph/chart.mmd
+ M skills/statechart/scripts/test/corpus/CounterTieInGraph/graph.dot
+ M skills/statechart/scripts/test/corpus/CounterTieInGraph/report.md
+ M skills/statechart/scripts/test/corpus/CounterTieInGraph/sany.out
+ M skills/statechart/scripts/test/corpus/CounterTieInGraph/verdict-1.exit
+ M skills/statechart/scripts/test/corpus/CounterTieInGraph/verdict-1.out
+ M skills/statechart/scripts/test/corpus/CounterTieInGraph/verdict-2.out
+ M skills/statechart/scripts/test/corpus/CounterView/ChartRun.out
+ M skills/statechart/scripts/test/corpus/CounterView/CounterView.cfg
+ M skills/statechart/scripts/test/corpus/CounterView/CounterView.tla
+ M skills/statechart/scripts/test/corpus/CounterView/chart.mmd
+ M skills/statechart/scripts/test/corpus/CounterView/graph.dot
+ M skills/statechart/scripts/test/corpus/CounterView/report.md
+ M skills/statechart/scripts/test/corpus/CounterView/sany.out
+ M skills/statechart/scripts/test/corpus/CounterView/verdict-1.exit
+ M skills/statechart/scripts/test/corpus/CounterView/verdict-1.out
+ M skills/statechart/scripts/test/corpus/CounterView/verdict-2.exit
+ M skills/statechart/scripts/test/corpus/CounterView/verdict-2.out
+ M skills/statechart/scripts/test/corpus/CounterView/verdict-3.exit
+ M skills/statechart/scripts/test/corpus/CounterView/verdict-3.out
+ M skills/statechart/scripts/test/corpus/CounterView/verdict-4.out
+ M skills/statechart/scripts/test/corpus/CounterView/view.mjs
+ M skills/statechart/scripts/test/corpus/DieHard/ChartRun.out
+ M skills/statechart/scripts/test/corpus/DieHard/DieHard.cfg
+ M skills/statechart/scripts/test/corpus/DieHard/DieHard.tla
+ M skills/statechart/scripts/test/corpus/DieHard/chart.mmd
+ M skills/statechart/scripts/test/corpus/DieHard/graph.dot
+ M skills/statechart/scripts/test/corpus/DieHard/report.md
+ M skills/statechart/scripts/test/corpus/DieHard/sany.out
+ M skills/statechart/scripts/test/corpus/DieHard/verdict-1.exit
+ M skills/statechart/scripts/test/corpus/DieHard/verdict-1.out
+ M skills/statechart/scripts/test/corpus/DieHard/verdict-2.out
+ M skills/statechart/scripts/test/corpus/FirstRule/ChartRun.out
+ M skills/statechart/scripts/test/corpus/FirstRule/FirstRule.cfg
+ M skills/statechart/scripts/test/corpus/FirstRule/FirstRule.tla
+ M skills/statechart/scripts/test/corpus/FirstRule/chart.mmd
+ M skills/statechart/scripts/test/corpus/FirstRule/graph.dot
+ M skills/statechart/scripts/test/corpus/FirstRule/report.md
+ M skills/statechart/scripts/test/corpus/FirstRule/sany.out
+ M skills/statechart/scripts/test/corpus/FirstRule/verdict-1.exit
+ M skills/statechart/scripts/test/corpus/FirstRule/verdict-1.out
+ M skills/statechart/scripts/test/corpus/FirstRule/verdict-2.exit
+ M skills/statechart/scripts/test/corpus/FirstRule/verdict-2.out
+ M skills/statechart/scripts/test/corpus/FirstRule/verdict-3.exit
+ M skills/statechart/scripts/test/corpus/FirstRule/verdict-3.out
+ M skills/statechart/scripts/test/corpus/FirstRule/verdict-4.exit
+ M skills/statechart/scripts/test/corpus/FirstRule/verdict-4.out
+ M skills/statechart/scripts/test/corpus/HiddenClock/ChartRun.out
+ M skills/statechart/scripts/test/corpus/HiddenClock/HiddenClock.cfg
+ M skills/statechart/scripts/test/corpus/HiddenClock/HiddenClock.tla
+ M skills/statechart/scripts/test/corpus/HiddenClock/chart.mmd
+ M skills/statechart/scripts/test/corpus/HiddenClock/graph.dot
+ M skills/statechart/scripts/test/corpus/HiddenClock/report.md
+ M skills/statechart/scripts/test/corpus/HiddenClock/sany.out
+ M skills/statechart/scripts/test/corpus/HiddenClock/verdict-1.exit
+ M skills/statechart/scripts/test/corpus/HiddenClock/verdict-1.out
+ M skills/statechart/scripts/test/corpus/Login/ChartRun.out
+ M skills/statechart/scripts/test/corpus/Login/Login.cfg
+ M skills/statechart/scripts/test/corpus/Login/Login.tla
+ M skills/statechart/scripts/test/corpus/Login/chart.mmd
+ M skills/statechart/scripts/test/corpus/Login/graph.dot
+ M skills/statechart/scripts/test/corpus/Login/report.md
+ M skills/statechart/scripts/test/corpus/Login/sany.out
+ M skills/statechart/scripts/test/corpus/Login/verdict-1.out
+ M skills/statechart/scripts/test/corpus/Login/view.mjs
+ M skills/statechart/scripts/test/corpus/LoginGuarded/ChartRun.out
+ M skills/statechart/scripts/test/corpus/LoginGuarded/LoginGuarded.cfg
+ M skills/statechart/scripts/test/corpus/LoginGuarded/LoginGuarded.tla
+ M skills/statechart/scripts/test/corpus/LoginGuarded/chart.mmd
+ M skills/statechart/scripts/test/corpus/LoginGuarded/graph.dot
+ M skills/statechart/scripts/test/corpus/LoginGuarded/report.md
+ M skills/statechart/scripts/test/corpus/LoginGuarded/sany.out
+ M skills/statechart/scripts/test/corpus/LoginGuarded/verdict-1.out
+ M skills/statechart/scripts/test/corpus/LoginGuarded/view.mjs
+ M skills/statechart/scripts/test/corpus/LoginParallel/ChartRun.out
+ M skills/statechart/scripts/test/corpus/LoginParallel/LoginParallel.cfg
+ M skills/statechart/scripts/test/corpus/LoginParallel/LoginParallel.tla
+ M skills/statechart/scripts/test/corpus/LoginParallel/chart.mmd
+ M skills/statechart/scripts/test/corpus/LoginParallel/graph.dot
+ M skills/statechart/scripts/test/corpus/LoginParallel/report.md
+ M skills/statechart/scripts/test/corpus/LoginParallel/sany.out
+ M skills/statechart/scripts/test/corpus/LoginParallel/verdict-1.exit
+ M skills/statechart/scripts/test/corpus/LoginParallel/verdict-1.out
+ M skills/statechart/scripts/test/corpus/LoginParallel/verdict-2.out
+ M skills/statechart/scripts/test/corpus/LoginParallel/view.mjs
+ M skills/statechart/scripts/test/corpus/MediaPlayer/ChartRun.out
+ M skills/statechart/scripts/test/corpus/MediaPlayer/MediaPlayer.cfg
+ M skills/statechart/scripts/test/corpus/MediaPlayer/MediaPlayer.tla
+ M skills/statechart/scripts/test/corpus/MediaPlayer/chart.mmd
+ M skills/statechart/scripts/test/corpus/MediaPlayer/graph.dot
+ M skills/statechart/scripts/test/corpus/MediaPlayer/report.md
+ M skills/statechart/scripts/test/corpus/MediaPlayer/sany.out
+ M skills/statechart/scripts/test/corpus/MediaPlayer/verdict-1.exit
+ M skills/statechart/scripts/test/corpus/MediaPlayer/verdict-1.out
+ M skills/statechart/scripts/test/corpus/MediaPlayer/verdict-2.out
+ M skills/statechart/scripts/test/corpus/MediaPlayer/view.mjs
+ M skills/statechart/scripts/test/corpus/MediaPlayerFixed/ChartRun.out
+ M skills/statechart/scripts/test/corpus/MediaPlayerFixed/MediaPlayerFixed.cfg
+ M skills/statechart/scripts/test/corpus/MediaPlayerFixed/MediaPlayerFixed.tla
+ M skills/statechart/scripts/test/corpus/MediaPlayerFixed/chart.mmd
+ M skills/statechart/scripts/test/corpus/MediaPlayerFixed/graph.dot
+ M skills/statechart/scripts/test/corpus/MediaPlayerFixed/report.md
+ M skills/statechart/scripts/test/corpus/MediaPlayerFixed/sany.out
+ M skills/statechart/scripts/test/corpus/MediaPlayerFixed/verdict-1.out
+ M skills/statechart/scripts/test/corpus/MediaPlayerFixed/view.mjs
+ M skills/statechart/scripts/test/corpus/MediaPlayerProps/ChartRun.out
+ M skills/statechart/scripts/test/corpus/MediaPlayerProps/MediaPlayer.tla
+ M skills/statechart/scripts/test/corpus/MediaPlayerProps/MediaPlayerProps.cfg
+ M skills/statechart/scripts/test/corpus/MediaPlayerProps/MediaPlayerProps.tla
+ M skills/statechart/scripts/test/corpus/MediaPlayerProps/chart.mmd
+ M skills/statechart/scripts/test/corpus/MediaPlayerProps/graph.dot
+ M skills/statechart/scripts/test/corpus/MediaPlayerProps/report.md
+ M skills/statechart/scripts/test/corpus/MediaPlayerProps/sany.out
+ M skills/statechart/scripts/test/corpus/MediaPlayerProps/verdict-1.exit
+ M skills/statechart/scripts/test/corpus/MediaPlayerProps/verdict-1.out
+ M skills/statechart/scripts/test/corpus/MediaPlayerProps/verdict-2.out
+ M skills/statechart/scripts/test/corpus/MediaPlayerProps/verdict-3.out
+ M skills/statechart/scripts/test/corpus/MediaPlayerProps/verdict-4.exit
+ M skills/statechart/scripts/test/corpus/MediaPlayerProps/verdict-4.out
+ M skills/statechart/scripts/test/corpus/MediaPlayerProps/verdict-5.exit
+ M skills/statechart/scripts/test/corpus/MediaPlayerProps/verdict-5.out
+ M skills/statechart/scripts/test/corpus/MediaPlayerProps/verdict-6.out
+ M skills/statechart/scripts/test/corpus/MediaPlayerProps/view.mjs
+ M skills/statechart/scripts/test/corpus/PickWorker/ChartRun.out
+ M skills/statechart/scripts/test/corpus/PickWorker/PickWorker.cfg
+ M skills/statechart/scripts/test/corpus/PickWorker/PickWorker.tla
+ M skills/statechart/scripts/test/corpus/PickWorker/chart.mmd
+ M skills/statechart/scripts/test/corpus/PickWorker/graph.dot
+ M skills/statechart/scripts/test/corpus/PickWorker/report.md
+ M skills/statechart/scripts/test/corpus/PickWorker/sany.out
+ M skills/statechart/scripts/test/corpus/PickWorker/verdict-1.out
+ M skills/statechart/scripts/test/corpus/Shadow/ChartRun.out
+ M skills/statechart/scripts/test/corpus/Shadow/Shadow.cfg
+ M skills/statechart/scripts/test/corpus/Shadow/Shadow.tla
+ M skills/statechart/scripts/test/corpus/Shadow/ShadowLib.tla
+ M skills/statechart/scripts/test/corpus/Shadow/ShadowSub.tla
+ M skills/statechart/scripts/test/corpus/Shadow/chart.mmd
+ M skills/statechart/scripts/test/corpus/Shadow/graph.dot
+ M skills/statechart/scripts/test/corpus/Shadow/report.md
+ M skills/statechart/scripts/test/corpus/Shadow/sany.out
+ M skills/statechart/scripts/test/corpus/Shadow/verdict-1.out
+ M skills/statechart/scripts/test/corpus/SpacedNames/ChartRun.out
+ M skills/statechart/scripts/test/corpus/SpacedNames/SpacedNames.cfg
+ M skills/statechart/scripts/test/corpus/SpacedNames/SpacedNames.tla
+ M skills/statechart/scripts/test/corpus/SpacedNames/chart.mmd
+ M skills/statechart/scripts/test/corpus/SpacedNames/graph.dot
+ M skills/statechart/scripts/test/corpus/SpacedNames/report.md
+ M skills/statechart/scripts/test/corpus/SpacedNames/sany.out
+ M skills/statechart/scripts/test/corpus/SpacedNames/verdict-1.exit
+ M skills/statechart/scripts/test/corpus/SpacedNames/verdict-1.out
+ M skills/statechart/scripts/test/corpus/SpacedNames/verdict-2.exit
+ M skills/statechart/scripts/test/corpus/SpacedNames/verdict-2.out
+ M skills/statechart/scripts/test/corpus/TwoPhase/ChartRun.out
+ M skills/statechart/scripts/test/corpus/TwoPhase/TwoPhase.cfg
+ M skills/statechart/scripts/test/corpus/TwoPhase/TwoPhase.tla
+ M skills/statechart/scripts/test/corpus/TwoPhase/chart.mmd
+ M skills/statechart/scripts/test/corpus/TwoPhase/graph.dot
+ M skills/statechart/scripts/test/corpus/TwoPhase/report.md
+ M skills/statechart/scripts/test/corpus/TwoPhase/sany.out
+ M skills/statechart/scripts/test/corpus/TwoPhase/verdict-1.exit
+ M skills/statechart/scripts/test/corpus/TwoPhase/verdict-1.out
+ M skills/statechart/scripts/test/corpus/TwoPhase/verdict-2.out
+ M skills/statechart/scripts/test/corpus/TwoPhase/view.mjs
+ M skills/statechart/scripts/test/corpus/TwoPhaseFixed/ChartRun.out
+ M skills/statechart/scripts/test/corpus/TwoPhaseFixed/TwoPhaseFixed.cfg
+ M skills/statechart/scripts/test/corpus/TwoPhaseFixed/TwoPhaseFixed.tla
+ M skills/statechart/scripts/test/corpus/TwoPhaseFixed/chart.mmd
+ M skills/statechart/scripts/test/corpus/TwoPhaseFixed/graph.dot
+ M skills/statechart/scripts/test/corpus/TwoPhaseFixed/report.md
+ M skills/statechart/scripts/test/corpus/TwoPhaseFixed/sany.out
+ M skills/statechart/scripts/test/corpus/TwoPhaseFixed/verdict-1.out
+ M skills/statechart/scripts/test/corpus/TwoPhaseFixed/view.mjs
+ M skills/statechart/scripts/test/corpus/TypeGuard/ChartRun.exit
+ M skills/statechart/scripts/test/corpus/TypeGuard/ChartRun.out
+ M skills/statechart/scripts/test/corpus/TypeGuard/TypeGuard.cfg
+ M skills/statechart/scripts/test/corpus/TypeGuard/TypeGuard.tla
+ M skills/statechart/scripts/test/corpus/TypeGuard/chart.mmd
+ M skills/statechart/scripts/test/corpus/TypeGuard/graph.dot
+ M skills/statechart/scripts/test/corpus/TypeGuard/report.md
+ M skills/statechart/scripts/test/corpus/TypeGuard/sany.out
+ M skills/statechart/scripts/test/corpus/TypeGuard/verdict-1.exit
+ M skills/statechart/scripts/test/corpus/TypeGuard/verdict-1.out
+ M skills/statechart/scripts/test/corpus/TypeGuard/verdict-2.exit
+ M skills/statechart/scripts/test/corpus/TypeGuard/verdict-2.out
+ M skills/statechart/scripts/test/corpus/UserNoDeadlock/ChartRun.out
+ M skills/statechart/scripts/test/corpus/UserNoDeadlock/UserNoDeadlock.cfg
+ M skills/statechart/scripts/test/corpus/UserNoDeadlock/UserNoDeadlock.tla
+ M skills/statechart/scripts/test/corpus/UserNoDeadlock/chart.mmd
+ M skills/statechart/scripts/test/corpus/UserNoDeadlock/graph.dot
+ M skills/statechart/scripts/test/corpus/UserNoDeadlock/report.md
+ M skills/statechart/scripts/test/corpus/UserNoDeadlock/sany.out
+ M skills/statechart/scripts/test/corpus/UserNoDeadlock/verdict-1.exit
+ M skills/statechart/scripts/test/corpus/UserNoDeadlock/verdict-1.out
+ M skills/statechart/scripts/test/corpus/UserNoDeadlock/verdict-2.exit
+ M skills/statechart/scripts/test/corpus/UserNoDeadlock/verdict-2.out
+ M skills/statechart/scripts/test/differential.test.ts
+ M skills/statechart/scripts/test/drawn.ts
+ M skills/statechart/scripts/test/grid/Grid.cfg
+ M skills/statechart/scripts/test/grid/Grid.tla
+ M skills/statechart/scripts/test/grid/sany.out
+M  skills/statechart/scripts/test/java.ts
+ M skills/statechart/scripts/test/labels.ts
+ M skills/statechart/scripts/test/messages.test.ts
+ M skills/statechart/scripts/test/pipeline.test.ts
+ M skills/statechart/scripts/test/plain-tlc.test.ts
+ M skills/statechart/scripts/test/render.test.ts
+ M skills/statechart/scripts/test/tlc-out.test.ts
+ M skills/statechart/scripts/test/tlc.ts
+ M skills/statechart/scripts/tsconfig.json
+ M skills/statechart/scripts/worker.ts
+ M skills/swarm/SKILL.md
+ M skills/tdd/SKILL.md
+ M skills/teach/SKILL.md
+ M skills/technical-writing/SKILL.md
+ M skills/typescript-best-practices/SKILL.md
+ M skills/typescript-best-practices/references/patterns.md
+ M skills/unslop/SKILL.md
+ M skills/why/SKILL.md
+[exit 0]
+--- modes after sync
+100755 skills/poteto-mode/scripts/watch-pr/watch-pr
+100755 skills/poteto-mode/scripts/worktree-audit.sh
+100755 skills/show-me-your-work/scripts/log.sh
+100755 skills/statechart/scripts/statechart
+100755 skills/statechart/scripts/test/java.ts
+--- difference between synced index and the target commit's recorded tree (skills, docs inventory)
+identical: 520 skills files + inventory, blobs and modes
+--- after git add -A skills docs (renormalised content vs committed)
+$ git diff --cached --stat HEAD~1
+[exit 0]
+--- pin
+repo=https://github.com/cursor/plugins
+commit=b7b93c36be9bcc36a74db438e0fd385d660bc559
+version=0.15.48
+--- leftovers
+no skills.pstack-new/old

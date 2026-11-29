@@ -1,0 +1,9 @@
+# Fresh CRLF checkout (core.autocrlf=true) of the committed target state, then re-sync of the pinned commit
+status entries before: 0
+i/lf    w/crlf  attr/                 	skills/unslop/SKILL.md
+synced skills/ to upstream b7b93c36be9bcc36a74db438e0fd385d660bc559 (pstack 0.15.48), 7 patch(es) applied
+[exit 0]
+i/lf    w/lf    attr/                 	skills/unslop/SKILL.md
+status entries after: 513
+content diff files (git diff --name-only): 0
+staged vs HEAD after git add -A: 0; status entries: 0

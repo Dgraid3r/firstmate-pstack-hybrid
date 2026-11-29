@@ -1,0 +1,51 @@
+# A. Drifted copy: hand edits, deleted file, stray skill; plus edits to the three preserved paths
+$ bin/fm-sync-pstack.sh --no-install b7b93c36be9bcc36a74db438e0fd385d660bc559
+synced skills/ to upstream b7b93c36be9bcc36a74db438e0fd385d660bc559 (pstack 0.15.48), 7 patch(es) applied
+[exit 0]
+--- git status --porcelain (only the drift is reverted; preserved paths untouched)
+M	docs/documentation-audiences.json
+M	skills/arena/SKILL.md
+D	skills/stray-skill/SKILL.md
+A	skills/tdd/SKILL.md
+M	skills/unslop/SKILL.md
+preserved stow/SKILL.md: 1 fork edit line(s)
+preserved poteto-mode/references/claude-code.md: 1 fork edit line(s)
+preserved poteto-mode/references/plan.md: 1 fork edit line(s)
+preserved stow/extra.md: new fork file
+DRIFT-HAND-EDIT occurrences left: 0
+
+# B. Stale patch (applies after the real ones) must stop the run before skills/ or the inventory change
+fm-sync-pstack: patches/pstack/0008-stale.patch no longer applies to upstream b7b93c36be9bcc36a74db438e0fd385d660bc559 (error: skills/arena/SKILL.md: patch does not apply). skills/ was not changed. Rework that patch against this upstream commit, or sync an older REF.
+[exit 1]
+tree hash before=e8798f302283b7b69e1287130ab2d26ef2fb5448 after=e8798f302283b7b69e1287130ab2d26ef2fb5448; marker still present: 1; leftovers: 0
+
+# C. Older real upstream commit the patches do not fit
+older upstream commit: ce649c03ac3b75b6ae80cbd15b7e2c536caedb5a
+fm-sync-pstack: patches/pstack/0001-claude-code-pointer.patch no longer applies to upstream ce649c03ac3b75b6ae80cbd15b7e2c536caedb5a (error: skills/why/SKILL.md: patch does not apply). skills/ was not changed. Rework that patch against this upstream commit, or sync an older REF.
+[exit 1]
+tree hash before=4babcefed30b3df51b9fc21f25d99fd62cb9f2a5 after=4babcefed30b3df51b9fc21f25d99fd62cb9f2a5; status entries: 0; leftovers: 0
+
+# D. Bad inputs
+$ sync --no-install no-such-ref
+fm-sync-pstack: could not fetch 'no-such-ref' from https://github.com/cursor/plugins: fatal: couldn't find remote ref no-such-ref
+[exit 1]
+$ sync --no-install 0000000000000000000000000000000000000000
+fm-sync-pstack: could not fetch '0000000000000000000000000000000000000000' from https://github.com/cursor/plugins: fatal: remote error: upload-pack: not our ref 0000000000000000000000000000000000000000
+[exit 1]
+$ sync --no-install --repo <lab>/does-not-exist
+fm-sync-pstack: could not fetch 'HEAD' from <lab>/does-not-exist: and the repository exists.
+[exit 1]
+$ sync --no-install --repo <repo without pstack/skills>
+fatal: pathspec 'pstack/skills' did not match any files
+tar: This does not look like a tar archive
+tar: Exiting with failure status due to previous errors
+fm-sync-pstack: <lab>/empty.Ev2bmn at c002bee0dfe223428d13808f75ecd15bec55d4cc has no pstack/skills
+[exit 1]
+$ sync --repo   (missing value)
+Usage: fm-sync-pstack.sh [--repo URL] [--no-install] [REF]
+  REF            upstream branch, tag or commit to sync (default: HEAD)
+  --repo URL     upstream git URL or path (default:
+                 https://github.com/cursor/plugins)
+  --no-install   skip step 7
+[exit 2]
+tree hash before=4babcefed30b3df51b9fc21f25d99fd62cb9f2a5 after=4babcefed30b3df51b9fc21f25d99fd62cb9f2a5; status entries: 0; leftovers: 0

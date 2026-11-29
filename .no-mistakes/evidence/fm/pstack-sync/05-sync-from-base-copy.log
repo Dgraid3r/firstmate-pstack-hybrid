@@ -1,0 +1,9 @@
+# Start from the pre-change (base f9c1868c) skills/ and inventory, then run the new sync on the pinned upstream commit
+base copy: 123 files, files differing from target: 611
+synced skills/ to upstream b7b93c36be9bcc36a74db438e0fd385d660bc559 (pstack 0.15.48), 7 patch(es) applied
+[exit 0]
+--- skills/ entries that differ from the target commit after sync (blob or mode):
+< 100644 skills/poteto-mode/references/claude-code.md
+> 100644 skills/poteto-mode/references/claude-code.md
+(end of list; '<' = target, '>' = synced from base)
+--- inventory differs from target: 0 line(s)
