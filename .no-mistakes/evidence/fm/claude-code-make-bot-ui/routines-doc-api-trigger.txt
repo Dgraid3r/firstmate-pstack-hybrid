@@ -1,0 +1,9 @@
+$ curl -sSL -o /dev/null -w ... https://code.claude.com/docs/en/routines
+status=200 final=https://code.claude.com/docs/en/routines
+$ curl -sSL https://code.claude.com/docs/en/routines.md | grep (API trigger lines)
+203:### Add an API trigger
+234:Send a POST request to the `/fire` endpoint with the bearer token in the `Authorization` header. The request body accepts an optional `text` field for run-specific context such as an alert body or a failing log, passed to the task alongside its saved prompt. The value is freeform text and is not parsed: if you send JSON or another structured payload, the task receives it as a literal string.
+243:curl -X POST https://api.anthropic.com/v1/claude_code/routines/trig_01ABCDEFGHJKLMNOPQRSTUVW/fire \
+245:  -H "anthropic-beta: experimental-cc-routine-2026-04-01" \
+246:  -H "anthropic-version: 2023-06-01" \
+248:  -d '{"text": "Sentry alert SEN-4521 fired in prod. Stack trace attached."}'

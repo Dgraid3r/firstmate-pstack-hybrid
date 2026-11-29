@@ -1,0 +1,18 @@
+$ bin/fm-sync-pstack.sh --no-install b7b93c36be9bcc36a74db438e0fd385d660bc559   (disposable copy of HEAD, real upstream cursor/plugins)
+synced skills/ to upstream b7b93c36be9bcc36a74db438e0fd385d660bc559 (pstack 0.15.48), 7 patch(es) applied
+exit=0
+$ diff -r <HEAD skills,patches,docs> <synced copy>
+no differences
+--- make-bot-ui bullet after sync:
+44:- `make-bot-ui` does not work here as written. It creates a Cursor webhook routine through `update_state` (target `routine`) and requests the sender key through `SendToUser`, and neither exists in Claude Code. Claude Code routines have their own API trigger with a different request contract (see https://code.claude.com/docs/en/routines), so using the skill here means porting it.
+--- make-bot-ui pointer to the translation file after sync:
+11:Running in Claude Code? Read [`../poteto-mode/references/claude-code.md`](../poteto-mode/references/claude-code.md) first. It overrides this skill's Cursor-specific instructions.
+
+$ bin/fm-sync-pstack.sh --no-install HEAD   (latest upstream)
+synced skills/ to upstream 4d5593ed7f5d978ab643800443aad3d8c131d289 (pstack 0.15.49), 7 patch(es) applied
+exit=0
+$ diff claude-code.md HEAD vs latest-synced
+claude-code.md unchanged
+repo=https://github.com/cursor/plugins
+commit=4d5593ed7f5d978ab643800443aad3d8c131d289
+version=0.15.49
