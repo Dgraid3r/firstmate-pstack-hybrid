@@ -4,6 +4,7 @@
 # model as skills: --dry-run previews, a foreign file is a conflict, --force
 # backs it up, and a re-run is a no-op. Runs against a throwaway copy of the
 # installer and a tiny agents/ tree, so the real home directory is never touched.
+# --copy also installs skills as copies: see the test_skill_copy_* cases.
 set -eu
 # shellcheck source=tests/lib.sh
 . "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
@@ -17,6 +18,9 @@ printf '# pstack working style\nbody\n' > "$REPO/templates/brief-include.pstack.
 HOME_DIR="$TMP/home"
 unset FM_CONFIG_OVERRIDE
 printf 'skill\n' > "$REPO/skills/demo/SKILL.md"
+mkdir -p "$REPO/skills/demo/scripts"
+printf '#!/usr/bin/env bash\necho hi\n' > "$REPO/skills/demo/scripts/run.sh"
+chmod +x "$REPO/skills/demo/scripts/run.sh"
 printf 'planner v1\n' > "$REPO/agents/fm-a.md"
 printf 'builder v1\n' > "$REPO/agents/fm-b.md"
 
@@ -169,7 +173,104 @@ test_crew_dispatch_copy_conflict_force_and_dry_run() {
   pass "the dispatch template is copied, never overwritten, and --force backs it up"
 }
 
+# A skill dir is a link when it resolves somewhere other than where it sits.
+is_link_to_src() { [ "$(cd "$TMP/skills/demo" && pwd -P)" = "$(cd "$REPO/skills/demo" && pwd -P)" ]; }
+
+test_skill_copy_fresh_install_keeps_exec_bit() {
+  local out
+  fresh
+  out=$(install copy)
+  assert_contains "$out" "copy     demo" "fresh copy install reported"
+  is_link_to_src && fail "skill was linked, not copied"
+  assert_equals "skill" "$(cat "$TMP/skills/demo/SKILL.md")" "copied skill content"
+  [ -x "$TMP/skills/demo/scripts/run.sh" ] || fail "copy lost the exec bit"
+  assert_present "$TMP/skills/.pstack-skills.manifest" "manifest written"
+  out=$(install copy)
+  assert_contains "$out" "already current 1" "re-run is a no-op"
+  assert_not_contains "$out" "refresh" "unchanged copy is not refreshed"
+  pass "--copy installs a skill as a copy that keeps exec bits"
+}
+
+test_skill_default_still_links() {
+  local out
+  fresh
+  out=$(install link)
+  assert_contains "$out" "link     demo" "default run links"
+  is_link_to_src || fail "default mode did not link the skill"
+  assert_absent "$TMP/skills/.pstack-skills.manifest" "default mode wrote a skill manifest"
+  pass "without --copy skills are still links"
+}
+
+test_skill_link_switches_to_copy_and_source_survives() {
+  local out
+  fresh
+  install link >/dev/null
+  is_link_to_src || fail "setup: skill not linked"
+  out=$(install copy)
+  assert_contains "$out" "switched to a copy" "link switched to a copy"
+  is_link_to_src && fail "still a link after the switch"
+  assert_equals "skill" "$(cat "$TMP/skills/demo/SKILL.md")" "copied content"
+  assert_equals "skill" "$(cat "$REPO/skills/demo/SKILL.md")" "source SKILL.md intact after the switch"
+  [ -x "$REPO/skills/demo/scripts/run.sh" ] || fail "source script missing or not executable after the switch"
+  pass "a link becomes a copy and the source skill is intact"
+}
+
+test_skill_copy_refreshes_edits_and_is_left_alone_without_copy() {
+  local out
+  fresh
+  install copy >/dev/null
+  printf 'stray edit\n' > "$TMP/skills/demo/SKILL.md"
+  printf 'stray\n' > "$TMP/skills/demo/extra.txt"
+  out=$(install link)
+  assert_contains "$out" "installed copy, left as is" "default run reports the copy"
+  assert_equals "stray edit" "$(cat "$TMP/skills/demo/SKILL.md")" "default run left the copy alone"
+  out=$(install copy)
+  assert_contains "$out" "refresh  demo" "edited copy is refreshed"
+  assert_equals "skill" "$(cat "$TMP/skills/demo/SKILL.md")" "edit overwritten"
+  assert_absent "$TMP/skills/demo/extra.txt" "stray file removed by the refresh"
+  pass "an edited installed copy is overwritten on --copy and untouched otherwise"
+}
+
+test_skill_copy_foreign_dir_conflicts_and_force_backs_up() {
+  local out code
+  fresh
+  mkdir -p "$TMP/skills/demo"
+  printf 'mine\n' > "$TMP/skills/demo/SKILL.md"
+  code=0
+  out=$(install copy) || code=$?
+  expect_code 1 "$code" "foreign directory conflict status"
+  assert_contains "$out" "conflict demo" "foreign directory is a conflict"
+  assert_equals "mine" "$(cat "$TMP/skills/demo/SKILL.md")" "foreign directory left alone"
+  out=$(install copy --force)
+  assert_contains "$out" "replace  demo" "--force replaces"
+  assert_equals "mine" "$(cat "$TMP"/skills/.pstack-backup-*/demo/SKILL.md)" "backup holds the old directory"
+  assert_equals "skill" "$(cat "$TMP/skills/demo/SKILL.md")" "forced copy content"
+  pass "a directory the script did not install is a conflict and --force backs it up"
+}
+
+test_skill_copy_dry_run_changes_nothing() {
+  local out
+  fresh
+  out=$(install copy --dry-run)
+  assert_contains "$out" "copy     demo" "dry run reports the copy"
+  assert_absent "$TMP/skills/demo" "dry run created the skill"
+  assert_absent "$TMP/skills/.pstack-skills.manifest" "dry run wrote the manifest"
+  install link >/dev/null
+  install copy --dry-run >/dev/null
+  is_link_to_src || fail "dry run switched the link"
+  install copy >/dev/null
+  printf 'stray edit\n' > "$TMP/skills/demo/SKILL.md"
+  install copy --dry-run >/dev/null
+  assert_equals "stray edit" "$(cat "$TMP/skills/demo/SKILL.md")" "dry run refreshed the copy"
+  pass "--dry-run reports skill copy actions and changes nothing"
+}
+
 fm_test_run test_crew_dispatch_copy_conflict_force_and_dry_run test_brief_include_copy_conflict_force_and_dry_run \
   test_installs_and_is_idempotent test_dry_run_changes_nothing \
   test_conflict_then_force_backup test_identical_preexisting_copy_is_adopted \
-  test_stale_copy_refreshes_but_edited_copy_conflicts
+  test_stale_copy_refreshes_but_edited_copy_conflicts \
+  test_skill_copy_fresh_install_keeps_exec_bit test_skill_default_still_links \
+  test_skill_link_switches_to_copy_and_source_survives \
+  test_skill_copy_refreshes_edits_and_is_left_alone_without_copy \
+  test_skill_copy_foreign_dir_conflicts_and_force_backs_up \
+  test_skill_copy_dry_run_changes_nothing
