@@ -147,6 +147,28 @@ To change an edit:
 Edit `skills/stow`, `skills/poteto-mode/references/claude-code.md` and `skills/poteto-mode/references/plan.md` directly, and never put them in a patch.
 Patches apply before the script copies those paths in, so a patch against one of them stops the sync.
 
+## Improve the skills from worker lessons
+
+Workers report lessons and never edit skills.
+The captain's merge is the only way a skill change lands.
+
+1. Capture: every ship and scout worker ends its report with a `## Lessons` section, as [the brief include](../templates/brief-include.pstack.md) requires.
+   Each entry gives the mistake, the evidence, and the skill or rule that would have prevented it, or says "none".
+   Workers never edit skills or agents, and never run `/reflect` or `/correct`.
+2. Collect: when a task closes, firstmate files each lesson as a backlog item tagged `skill-lesson`.
+   It files nothing new until the same lesson class shows up twice.
+3. Improve: when the captain says "run the improvement pass", firstmate sends one ship task against this fork, registered as a project under `projects/`.
+   The worker runs [`/correct`](../skills/correct/SKILL.md) over the open lessons and fixes each class at the strongest level available: a test or lint rule first, then the brief include, then skill text.
+4. Test: in the same task the worker follows poteto-mode's [`playbooks/eval.md`](../skills/poteto-mode/playbooks/eval.md), a blind comparison of old and new skill text on 2 or 3 recorded briefs.
+   A change that does not win or tie is dropped, and the eval result goes in the PR body.
+5. Land: the task ships through no-mistakes with yolo off, so the captain approves every change.
+   After the merge, `/updatefirstmate` fast-forwards the running home, and the new skills take effect from the next spawn.
+
+Two guardrails apply:
+
+- Install skills as copies, so a running worker never sees a skill change mid-task. The installer's copy mode arrives in a later change; until then skills are links into this clone.
+- Publishing to this fork needs `config/firstmate-role` or a per-task consent recorded at dispatch.
+
 ## Uninstall
 
 Delete the skill links in `~/.claude/skills/` and the `fm-*.md` agent files (plus `.pstack-agents.manifest`) in `~/.claude/agents/`.
