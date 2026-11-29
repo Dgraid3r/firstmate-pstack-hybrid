@@ -310,6 +310,53 @@ test_skill_copy_foreign_dir_conflicts_and_force_backs_up() {
   pass "a directory the script did not install is a conflict and --force backs it up"
 }
 
+test_agent_link_switches_to_copy_and_source_survives() {
+  local mode out code source
+  for mode in $MODES; do
+    [ "$mode" = link ] || continue
+    fresh
+    source=$(cat "$REPO/agents/fm-a.md")
+    install link >/dev/null
+    [ -L "$TMP/agents/fm-a.md" ] || fail "setup: agent not linked"
+    install copy --dry-run >/dev/null
+    [ -L "$TMP/agents/fm-a.md" ] || fail "dry run switched the agent link"
+    code=0
+    out=$(install copy) || code=$?
+    expect_code 0 "$code" "--copy over a default install"
+    assert_contains "$out" "copy     agent fm-a.md" "agent link switch reported"
+    [ ! -L "$TMP/agents/fm-a.md" ] || fail "agent is still a link"
+    assert_equals "$source" "$(cat "$TMP/agents/fm-a.md")" "copied agent content"
+    assert_equals "$source" "$(cat "$REPO/agents/fm-a.md")" "source agent intact"
+    out=$(install copy)
+    assert_contains "$out" "installed 0, already installed 2, conflicts 0" "switched agents stay installed"
+  done
+  pass "--copy switches agent links to copies and leaves the sources intact"
+}
+
+test_skill_interrupted_copy_is_refreshed() {
+  local out code failbin="$TMP/failbin" real_cp
+  real_cp=$(command -v cp)
+  mkdir -p "$failbin"
+  printf '#!/usr/bin/env bash\n[ "$1" != -a ] || exit 1\nexec "%s" "$@"\n' "$real_cp" > "$failbin/cp"
+  chmod +x "$failbin/cp"
+  fresh
+  code=0
+  out=$(PATH="$failbin:$PATH" install copy) || code=$?
+  expect_code 1 "$code" "failed first copy exit status"
+  out=$(install copy)
+  assert_contains "$out" "refresh  demo" "interrupted first copy is refreshed"
+  assert_equals "skill" "$(cat "$TMP/skills/demo/SKILL.md")" "first copy completed"
+  printf 'stray edit\n' > "$TMP/skills/demo/SKILL.md"
+  code=0
+  out=$(PATH="$failbin:$PATH" install copy) || code=$?
+  expect_code 1 "$code" "failed refresh exit status"
+  assert_absent "$TMP/skills/demo/SKILL.md" "setup: refresh was not interrupted mid-copy"
+  out=$(install copy)
+  assert_contains "$out" "refresh  demo" "interrupted refresh is refreshed"
+  assert_equals "skill" "$(cat "$TMP/skills/demo/SKILL.md")" "refresh completed"
+  pass "an interrupted copy is refreshed by the next --copy run"
+}
+
 test_skill_copy_dry_run_changes_nothing() {
   local out
   fresh
@@ -337,4 +384,5 @@ fm_test_run test_crew_dispatch_copy_conflict_force_and_dry_run test_brief_includ
   test_skill_copy_foreign_dir_conflicts_and_force_backs_up \
   test_skill_copy_refreshes_non_content_drift test_skill_copy_replaced_dir_conflicts_and_force_backs_up \
   test_skill_manifest_drops_link_and_missing_entries \
+  test_agent_link_switches_to_copy_and_source_survives test_skill_interrupted_copy_is_refreshed \
   test_skill_copy_dry_run_changes_nothing

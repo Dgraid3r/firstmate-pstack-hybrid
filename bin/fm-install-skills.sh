@@ -48,6 +48,7 @@
 #     <agents-dest>/.pstack-agents.manifest, so a stale copy of an earlier
 #     version (still matching the manifest) is refreshed, while a file the
 #     user edited or wrote is a conflict.
+#   - With --copy, a symlink to this repo's file is replaced by a copy.
 #   - A pre-existing regular file with the same content as ours counts as
 #     already installed: on Unix it is replaced by the symlink, as a copy it
 #     is recorded in the manifest. No backup is needed, nothing is lost.
@@ -185,35 +186,31 @@ skill_manifest_set() {  # <name> add|remove
   mv "$tmp" "$SMANIFEST"
 }
 
-# remove_entry <path>: delete a link or a directory. A junction is removed with
-# rmdir, which never follows it; rm -rf through one could delete its target.
-remove_entry() {
-  local p=$1
-  if [ -n "$(link_target "$p")" ]; then
-    if [ "$WINDOWS" = 1 ]; then
-      MSYS2_ARG_CONV_EXCL="*" cmd /c rmdir "$(cygpath -w "$p")" >/dev/null
-    else
-      rm "$p"
-    fi
-  elif [ -L "$p" ]; then
-    rm "$p"
+# remove_link <path>: delete a link. A junction is removed with rmdir, which
+# never follows it; rm -rf through one could delete its target.
+remove_link() {
+  if [ "$WINDOWS" = 1 ]; then
+    MSYS2_ARG_CONV_EXCL="*" cmd /c rmdir "$(cygpath -w "$1")" >/dev/null
   else
-    rm -rf "$p"
+    rm "$1"
   fi
 }
 
-copy_skill() {  # <src> <dst>: replace <dst> with a fresh copy, keeping file modes
-  if [ -e "$2" ] || [ -L "$2" ]; then remove_entry "$2"; fi
-  mkdir -p "$2"
-  cp -a "$1/." "$2/"
-  : > "$2/$MARKER"
+# copy_skill <name> <src> <dst>: make <dst> a fresh, recorded copy, keeping file
+# modes.
+copy_skill() {
+  skill_manifest_set "$1" add
+  if [ -n "$(link_target "$3")" ]; then remove_link "$3"; fi
+  mkdir -p "$3"
+  [ -f "$3/$MARKER" ] || : > "$3/$MARKER"
+  find "$3" -mindepth 1 -maxdepth 1 ! -name "$MARKER" -exec rm -rf {} +
+  cp -a "$2/." "$3/"
 }
 
 # place_skill <name> <src> <dst>: link, or copy and record it, per the mode.
 place_skill() {
   if [ "$SKILL_COPY" = 1 ]; then
-    run copy_skill "$2" "$3"
-    skill_manifest_set "$1" add
+    run copy_skill "$1" "$2" "$3"
   else
     run make_link "$2" "$3"
     skill_manifest_set "$1" remove
@@ -324,6 +321,13 @@ if [ -d "$AGENTS_SRC" ]; then
     if [ -L "$dst" ]; then
       if [ "$COPY" = 0 ] && [ "$(readlink "$dst")" = "$src" ]; then
         akept=$((akept + 1))
+        continue
+      fi
+      if [ "$SKILL_COPY" = 1 ] && [ "$(readlink "$dst")" = "$src" ]; then
+        echo "copy     agent $name (link to this repo switched to a copy)"
+        run rm -f "$dst"
+        place_agent "$name" "$src" "$dst"
+        alinked=$((alinked + 1))
         continue
       fi
     elif [ -f "$dst" ]; then
