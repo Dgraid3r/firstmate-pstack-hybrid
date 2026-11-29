@@ -62,7 +62,7 @@ New Claude Code sessions pick up the skills. A session that was already open nee
 
 - In any Claude Code session, type `/poteto-mode` to work in that style. It never turns itself on.
 - Inside firstmate, a home whose `config/brief-include.md` holds the pstack template tells every ship and scout worker to follow the matching poteto-mode playbook whenever the skill is installed. The worker's delivery rules from firstmate still win, so no-mistakes or the PR path owns review and merging.
-- [`skills/poteto-mode/references/claude-code.md`](../skills/poteto-mode/references/claude-code.md) translates every Cursor-specific part of pstack to Claude Code. That covers subagents, models, missing Cursor skills, delivery without Graphite, and which playbooks firstmate workers use.
+- [`skills/poteto-mode/references/claude-code.md`](../skills/poteto-mode/references/claude-code.md) is the Cursor-to-Claude-Code translation for pstack. It covers subagents, models, missing Cursor skills, delivery without Graphite, and which playbooks firstmate workers use.
 
 ## Worker types
 
