@@ -231,6 +231,68 @@ test_skill_copy_refreshes_edits_and_is_left_alone_without_copy() {
   pass "an edited installed copy is overwritten on --copy and untouched otherwise"
 }
 
+test_skill_copy_refreshes_non_content_drift() {
+  local out script="$TMP/skills/demo/scripts/run.sh"
+  fresh
+  install copy >/dev/null
+  mkdir "$TMP/skills/demo/stray-dir"
+  out=$(install copy)
+  assert_contains "$out" "refresh  demo" "stray empty directory is detected"
+  assert_absent "$TMP/skills/demo/stray-dir" "stray empty directory removed"
+  chmod -x "$script"
+  if [ ! -x "$script" ]; then
+    out=$(install copy)
+    assert_contains "$out" "refresh  demo" "lost exec bit is detected"
+    [ -x "$script" ] || fail "exec bit not restored"
+  fi
+  if [ "$LINKS" = 1 ]; then
+    ln -s SKILL.md "$TMP/skills/demo/stray-link"
+    out=$(install copy)
+    assert_contains "$out" "refresh  demo" "stray symlink is detected"
+    assert_absent "$TMP/skills/demo/stray-link" "stray symlink removed"
+  fi
+  out=$(install copy)
+  assert_contains "$out" "already current 1" "refreshed copy is current"
+  pass "--copy refreshes drift in modes and non-regular entries"
+}
+
+test_skill_copy_replaced_dir_conflicts_and_force_backs_up() {
+  local out code mode
+  fresh
+  install copy >/dev/null
+  rm -rf "$TMP/skills/demo"
+  mkdir -p "$TMP/skills/demo"
+  printf 'mine\n' > "$TMP/skills/demo/SKILL.md"
+  for mode in link copy; do
+    code=0
+    out=$(install "$mode") || code=$?
+    expect_code 1 "$code" "$mode: replaced directory conflict status"
+    assert_contains "$out" "conflict demo" "$mode: replaced directory is a conflict"
+    assert_equals "mine" "$(cat "$TMP/skills/demo/SKILL.md")" "$mode: replaced directory left alone"
+  done
+  out=$(install copy --force)
+  assert_contains "$out" "replace  demo" "--force replaces"
+  assert_equals "mine" "$(cat "$TMP"/skills/.pstack-backup-*/demo/SKILL.md)" "backup holds the replaced directory"
+  pass "a directory that replaced an installed copy is a conflict"
+}
+
+test_skill_manifest_drops_link_and_missing_entries() {
+  local out manifest="$TMP/skills/.pstack-skills.manifest"
+  fresh
+  install copy >/dev/null
+  assert_equals "demo" "$(cat "$manifest")" "manifest lists installed copy names"
+  out=$(install link)
+  assert_contains "$out" "already linked 0, copies left as is 1" "a left-alone copy is not counted as linked"
+  rm -rf "$TMP/skills/demo"
+  install link >/dev/null
+  assert_equals "" "$(cat "$manifest")" "missing skill dropped from the manifest"
+  printf 'demo\n' > "$manifest"
+  out=$(install link)
+  assert_contains "$out" "already linked 1, copies left as is 0" "link counted as linked"
+  assert_equals "" "$(cat "$manifest")" "linked skill dropped from the manifest"
+  pass "the skill manifest drops names found as links or missing"
+}
+
 test_skill_copy_foreign_dir_conflicts_and_force_backs_up() {
   local out code
   fresh
@@ -273,4 +335,6 @@ fm_test_run test_crew_dispatch_copy_conflict_force_and_dry_run test_brief_includ
   test_skill_link_switches_to_copy_and_source_survives \
   test_skill_copy_refreshes_edits_and_is_left_alone_without_copy \
   test_skill_copy_foreign_dir_conflicts_and_force_backs_up \
+  test_skill_copy_refreshes_non_content_drift test_skill_copy_replaced_dir_conflicts_and_force_backs_up \
+  test_skill_manifest_drops_link_and_missing_entries \
   test_skill_copy_dry_run_changes_nothing

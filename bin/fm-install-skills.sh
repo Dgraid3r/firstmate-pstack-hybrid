@@ -21,12 +21,13 @@
 #   - missing target          -> copy it
 #   - target links here       -> switched to a copy; removing a junction never
 #     touches the files it points to
-#   - a copy this script installed (recorded in <dest>/.pstack-skills.manifest)
-#     is refreshed to match the source on every run, overwriting any edit made
-#     in it, and reported as "refresh"
-#   - a directory the script did not install is still a conflict; --force backs
-#     it up first
-# Without --copy, a recorded copy is reported and left alone.
+#   - a copy this script installed (it holds a .pstack-installed marker and its
+#     name is in <dest>/.pstack-skills.manifest) is refreshed to match the source
+#     on every run, overwriting any edit made in it, and reported as "refresh"
+#   - a directory without both was not installed by this script and is still a
+#     conflict; --force backs it up first
+# Without --copy, an installed copy is reported and left alone, and a missing
+# skill is linked.
 #
 # Links are symlinks on macOS and Linux. Under Git Bash on Windows, `ln -s`
 # silently copies, so directory junctions (mklink /J) are used instead; they
@@ -151,23 +152,36 @@ sha() {
 [ "$DRY" = 1 ] || mkdir -p "$DEST"
 BACKUP="$DEST/.pstack-backup-$(date +%s)"
 SMANIFEST="$DEST/.pstack-skills.manifest"
-linked=0 kept=0 conflicts=0
+MARKER=.pstack-installed
+linked=0 kept=0 copies=0 conflicts=0
 
-# tree_hash <dir> -> one checksum over every file's path and content.
+# tree_hash <dir> -> one checksum over every entry's path, type, executable bit,
+# and file content or link target, leaving out the install marker.
 tree_hash() {
-  (cd "$1" && find . -type f | LC_ALL=C sort | while IFS= read -r f; do printf '%s %s\n' "$(sha "$f")" "$f"; done) | {
+  (cd "$1" && find . -mindepth 1 ! -path "./$MARKER" | LC_ALL=C sort | while IFS= read -r f; do
+    if [ -L "$f" ]; then
+      printf 'link %s %s\n' "$(readlink "$f")" "$f"
+    elif [ -f "$f" ]; then
+      mode=-; [ ! -x "$f" ] || mode=x
+      printf 'file %s %s %s\n' "$mode" "$(sha "$f")" "$f"
+    elif [ -d "$f" ]; then
+      printf 'dir %s\n' "$f"
+    else
+      printf 'other %s\n' "$f"
+    fi
+  done) | {
     if command -v sha256sum >/dev/null 2>&1; then sha256sum; else shasum -a 256; fi
   } | cut -d' ' -f1
 }
 
-# skill_recorded <name> -> succeeds when this script installed <name> as a copy.
-skill_recorded() { [ -f "$SMANIFEST" ] && awk -v n="$1" '$2 == n { found = 1 } END { exit !found }' "$SMANIFEST"; }
+# skill_recorded <name> -> succeeds when the manifest lists <name>.
+skill_recorded() { [ -f "$SMANIFEST" ] && grep -qxF -- "$1" "$SMANIFEST"; }
 
-skill_manifest_set() {  # <name> <checksum>; an empty checksum removes the entry
+skill_manifest_set() {  # <name> add|remove
   [ "$DRY" = 1 ] && return 0
-  [ -f "$SMANIFEST" ] || [ -n "$2" ] || return 0
+  [ "$2" = add ] || skill_recorded "$1" || return 0
   local tmp="$SMANIFEST.tmp"
-  { if [ -f "$SMANIFEST" ]; then awk -v n="$1" '$2 != n' "$SMANIFEST"; fi; [ -z "$2" ] || printf '%s %s\n' "$2" "$1"; } > "$tmp"
+  { if [ -f "$SMANIFEST" ]; then grep -vxF -- "$1" "$SMANIFEST" || true; fi; if [ "$2" = add ]; then printf '%s\n' "$1"; fi; } > "$tmp"
   mv "$tmp" "$SMANIFEST"
 }
 
@@ -192,16 +206,17 @@ copy_skill() {  # <src> <dst>: replace <dst> with a fresh copy, keeping file mod
   if [ -e "$2" ] || [ -L "$2" ]; then remove_entry "$2"; fi
   mkdir -p "$2"
   cp -a "$1/." "$2/"
+  : > "$2/$MARKER"
 }
 
 # place_skill <name> <src> <dst>: link, or copy and record it, per the mode.
 place_skill() {
   if [ "$SKILL_COPY" = 1 ]; then
     run copy_skill "$2" "$3"
-    [ "$DRY" = 1 ] || skill_manifest_set "$1" "$(tree_hash "$2")"
+    skill_manifest_set "$1" add
   else
     run make_link "$2" "$3"
-    skill_manifest_set "$1" ""
+    skill_manifest_set "$1" remove
   fi
 }
 verb=link; [ "$SKILL_COPY" = 1 ] && verb=copy
@@ -211,6 +226,10 @@ for dir in "$SRC_ROOT"/*/; do
   [ -f "$dir/SKILL.md" ] || continue
   src="$SRC_ROOT/$name"
   dst="$DEST/$name"
+
+  if [ ! -e "$dst" ] || [ -L "$dst" ] || [ -n "$(link_target "$dst")" ]; then
+    skill_manifest_set "$name" remove
+  fi
 
   if [ ! -e "$dst" ] && [ ! -L "$dst" ]; then
     echo "$verb     $name"
@@ -230,10 +249,10 @@ for dir in "$SRC_ROOT"/*/; do
     continue
   fi
 
-  if [ -d "$dst" ] && [ -z "$(link_target "$dst")" ] && skill_recorded "$name"; then
+  if [ -z "$(link_target "$dst")" ] && [ -f "$dst/$MARKER" ] && skill_recorded "$name"; then
     if [ "$SKILL_COPY" = 0 ]; then
       echo "copy     $name is an installed copy, left as is (re-run with --copy to refresh it)"
-      kept=$((kept + 1))
+      copies=$((copies + 1))
     elif [ "$(tree_hash "$dst")" = "$(tree_hash "$src")" ]; then
       kept=$((kept + 1))
     else
@@ -259,7 +278,7 @@ done
 if [ "$SKILL_COPY" = 1 ]; then
   echo "copied $linked, already current $kept, conflicts $conflicts, into $DEST"
 else
-  echo "linked $linked, already linked $kept, conflicts $conflicts, into $DEST"
+  echo "linked $linked, already linked $kept, copies left as is $copies, conflicts $conflicts, into $DEST"
 fi
 
 # --- agent types -------------------------------------------------------------
