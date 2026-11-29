@@ -147,6 +147,40 @@ To change an edit:
 Edit `skills/stow`, `skills/poteto-mode/references/claude-code.md` and `skills/poteto-mode/references/plan.md` directly, and never put them in a patch.
 Patches apply before the script copies those paths in, so a patch against one of them stops the sync.
 
+## Improve the skills from worker lessons
+
+Workers report lessons, and the captain's merge is the only way a skill change lands.
+
+1. Capture: before its final done status, every ship and scout worker writes a `## Lessons` section, as [the brief include](../templates/brief-include.pstack.md) requires.
+   A scout ends its `data/<task-id>/report.md` with that section.
+   A ship worker writes it to `data/<task-id>/lessons.md`.
+   Each entry gives the mistake, the evidence, and the skill or rule that would have prevented it, or the section says "none".
+   Firstmate reads that section when the task closes.
+   Workers never edit installed skills or agents, and never run `/reflect` or `/correct`, unless the Firstmate spec marks the task as the improvement pass.
+2. Collect: firstmate files every lesson as a backlog item tagged `skill-lesson`.
+   An improvement acts on a lesson class only once it has appeared at least twice.
+3. Improve: when the captain says "run the improvement pass", firstmate sends one ship task against this fork, registered as a project under `projects/`.
+   Its Firstmate spec marks the task as the improvement pass and includes the open lessons.
+   The spec also allows skill edits in the task worktree, and the panels and subagents that the test step needs.
+   The worker cannot invoke [`/correct`](../skills/correct/SKILL.md), so it reads that file and follows it over those lessons.
+   It fixes each class at the strongest level available: a test or lint rule first, then the brief include, then skill text.
+   Skill text fixes follow the "To change an edit" patch procedure under [Sync with upstream pstack](#sync-with-upstream-pstack), including its direct-edit exceptions, because the next sync overwrites other direct skill edits.
+   In the task worktree, run that sync as `bin/fm-sync-pstack.sh --no-install <commit>`, where `<commit>` is the `commit=` value in `skills/.pstack-upstream`.
+   The flag leaves the machine's installed skills and agents alone, and the pinned commit keeps upstream updates out of the improvement PR.
+4. Test: in the same task the worker follows poteto-mode's [`playbooks/eval.md`](../skills/poteto-mode/playbooks/eval.md), a blind comparison of old and new skill text on 2 or 3 recorded briefs.
+   A change that does not win or tie is dropped, and the eval result goes in the PR body.
+5. Land: the task ships through no-mistakes with yolo off, so the captain approves every change.
+   After the merge, `/updatefirstmate` fast-forwards the running home, which updates the linked skills.
+   A changed brief include or a newly added skill also needs the follow-up in [Update](#update).
+   For the brief include, rename the old `config/brief-include.md` and re-run the installer, in each secondmate home too.
+   For a new skill, re-run the installer.
+
+Two guardrails apply:
+
+- Skills are installed as links today, so an update can reach a running worker mid-task.
+  A copy mode for skills arrives in a later change.
+- For publishing to this fork, see [Firstmate role](configuration.md#firstmate-role-configfirstmate-role).
+
 ## Uninstall
 
 Delete the skill links in `~/.claude/skills/` and the `fm-*.md` agent files (plus `.pstack-agents.manifest`) in `~/.claude/agents/`.
