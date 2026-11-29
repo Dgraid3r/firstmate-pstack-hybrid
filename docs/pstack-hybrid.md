@@ -151,9 +151,11 @@ Patches apply before the script copies those paths in, so a patch against one of
 
 Workers report lessons, and the captain's merge is the only way a skill change lands.
 
-1. Capture: before its final done status, every ship and scout worker writes a `## Lessons` section to `lessons.md` in its task data directory, `data/<task-id>/`, as [the brief include](../templates/brief-include.pstack.md) requires.
+1. Capture: before its final done status, every ship and scout worker writes a `## Lessons` section, as [the brief include](../templates/brief-include.pstack.md) requires.
+   A scout ends its `data/<task-id>/report.md` with that section.
+   A ship worker writes it to `data/<task-id>/lessons.md`.
    Each entry gives the mistake, the evidence, and the skill or rule that would have prevented it, or the section says "none".
-   Firstmate reads that file when the task closes.
+   Firstmate reads that section when the task closes.
    Workers never edit installed skills or agents, and never run `/reflect` or `/correct`, unless the Firstmate spec marks the task as the improvement pass.
 2. Collect: firstmate files every lesson as a backlog item tagged `skill-lesson`.
    An improvement acts on a lesson class only once it has appeared at least twice.
@@ -163,7 +165,8 @@ Workers report lessons, and the captain's merge is the only way a skill change l
    The worker cannot invoke [`/correct`](../skills/correct/SKILL.md), so it reads that file and follows it over those lessons.
    It fixes each class at the strongest level available: a test or lint rule first, then the brief include, then skill text.
    Skill text fixes follow the "To change an edit" patch procedure under [Sync with upstream pstack](#sync-with-upstream-pstack), including its direct-edit exceptions, because the next sync overwrites other direct skill edits.
-   In the task worktree, run that sync with `--no-install`, so it leaves the machine's installed skills and agents alone.
+   In the task worktree, run that sync as `bin/fm-sync-pstack.sh --no-install <commit>`, where `<commit>` is the `commit=` value in `skills/.pstack-upstream`.
+   The flag leaves the machine's installed skills and agents alone, and the pinned commit keeps upstream updates out of the improvement PR.
 4. Test: in the same task the worker follows poteto-mode's [`playbooks/eval.md`](../skills/poteto-mode/playbooks/eval.md), a blind comparison of old and new skill text on 2 or 3 recorded briefs.
    A change that does not win or tie is dropped, and the eval result goes in the PR body.
 5. Land: the task ships through no-mistakes with yolo off, so the captain approves every change.
