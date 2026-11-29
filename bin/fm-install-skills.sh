@@ -2,9 +2,12 @@
 # Link this repo's public skills (skills/<name>/) into a user-level skills
 # directory, so every Claude Code session on the machine can use them: the
 # primary firstmate, the workers it launches, and sessions outside firstmate.
-# Links rather than copies, so a `git pull` of this repo updates every
-# installed skill with no reinstall. It also installs the agent types
-# (agents/*.md) into a user-level agents directory, described below.
+# Links by default, so a `git pull` of this repo updates every installed skill
+# with no reinstall. With --copy, skills are installed as plain copies instead,
+# so a stray edit lands in a copy that the next install overwrites, not in this
+# checkout, and a pull cannot change a skill under a running worker. It also
+# installs the agent types (agents/*.md) into a user-level agents directory,
+# described below.
 #
 # For each skills/<name>/ that has a SKILL.md:
 #   - missing target          -> link it
@@ -12,7 +15,19 @@
 #   - anything else at target  -> leave it and report a conflict; with --force,
 #     move it to <dest>/.pstack-backup-<epoch>/<name> first, then link
 # A conflict never blocks the other skills. Exit status is 0 when every skill
-# is linked, 1 when any conflict or error remains, 2 on bad usage.
+# is installed, 1 when any conflict or error remains, 2 on bad usage.
+#
+# With --copy the same per-skill rules apply with these differences:
+#   - missing target          -> copy it
+#   - target links here       -> switched to a copy; removing a junction never
+#     touches the files it points to
+#   - a copy this script installed (it holds a .pstack-installed marker and its
+#     name is in <dest>/.pstack-skills.manifest) is refreshed to match the source
+#     on every run, overwriting any edit made in it, and reported as "refresh"
+#   - a directory without both was not installed by this script and is still a
+#     conflict; --force backs it up first
+# Without --copy, an installed copy is reported and left alone, and a missing
+# skill is linked.
 #
 # Links are symlinks on macOS and Linux. Under Git Bash on Windows, `ln -s`
 # silently copies, so directory junctions (mklink /J) are used instead; they
@@ -33,6 +48,7 @@
 #     <agents-dest>/.pstack-agents.manifest, so a stale copy of an earlier
 #     version (still matching the manifest) is refreshed, while a file the
 #     user edited or wrote is a conflict.
+#   - With --copy, a symlink to this repo's file is replaced by a copy.
 #   - A pre-existing regular file with the same content as ours counts as
 #     already installed: on Unix it is replaced by the symlink, as a copy it
 #     is recorded in the manifest. No backup is needed, nothing is lost.
@@ -50,7 +66,8 @@
 # Usage: fm-install-skills.sh [--dest DIR] [--agents-dest DIR] [--copy] [--force] [--dry-run]
 #   --dest DIR         install skills into DIR (default: ~/.claude/skills)
 #   --agents-dest DIR  install agent types into DIR (default: ~/.claude/agents)
-#   --copy             install agent types as copies, not symlinks (default on Windows)
+#   --copy             install skills and agent types as copies, not links
+#                      (agent types are copies by default on Windows; skills never are)
 #   --force            back up and replace conflicting skills, agent types, and config files
 #   --dry-run          print what would change and change nothing
 set -euo pipefail
@@ -80,6 +97,7 @@ case "$(uname -s)" in
   MINGW*|MSYS*|CYGWIN*) WINDOWS=1 ;;
   *) WINDOWS=0 ;;
 esac
+SKILL_COPY=$COPY   # only an explicit --copy copies skills; Windows still links them
 [ "$WINDOWS" = 1 ] && COPY=1
 
 # One spelling per path, so MSYS mount aliases (/tmp vs /c/Users/...) compare equal.
@@ -128,9 +146,72 @@ if [ "$WINDOWS" = 1 ] && [ -f "$INTERNAL" ] && [ "$(cat "$INTERNAL")" = "../.age
   fi
 fi
 
+SHA_CMD=(sha256sum)
+command -v sha256sum >/dev/null 2>&1 || SHA_CMD=(shasum -a 256)
+sha() { "${SHA_CMD[@]}" "$1" | cut -d' ' -f1; }
+
 [ "$DRY" = 1 ] || mkdir -p "$DEST"
 BACKUP="$DEST/.pstack-backup-$(date +%s)"
-linked=0 kept=0 conflicts=0
+SMANIFEST="$DEST/.pstack-skills.manifest"
+MARKER=.pstack-installed
+linked=0 kept=0 copies=0 conflicts=0
+
+# tree_hash <dir> -> one checksum over every entry's path, type, executable bit,
+# and file content or link target, leaving out the install marker.
+tree_hash() {
+  (cd "$1" && {
+    find . -mindepth 1 ! -path "./$MARKER" -type f -exec "${SHA_CMD[@]}" {} +
+    # shellcheck disable=SC2016 # $l expands in the child sh, not here.
+    find . -mindepth 1 ! -path "./$MARKER" \( \
+      -type d -exec printf 'dir %s\n' {} + -o \
+      -type l -exec sh -c 'for l; do printf "link %s %s\n" "$(readlink "$l")" "$l"; done' sh {} + -o \
+      -type f -perm -u+x -exec printf 'exec %s\n' {} + -o \
+      ! -type f -exec printf 'other %s\n' {} + \)
+  }) | LC_ALL=C sort | "${SHA_CMD[@]}" | cut -d' ' -f1
+}
+
+# skill_recorded <name> -> succeeds when the manifest lists <name>.
+skill_recorded() { [ -f "$SMANIFEST" ] && grep -qxF -- "$1" "$SMANIFEST"; }
+
+skill_manifest_set() {  # <name> add|remove
+  [ "$DRY" = 1 ] && return 0
+  [ "$2" = add ] || skill_recorded "$1" || return 0
+  local tmp="$SMANIFEST.tmp"
+  { if [ -f "$SMANIFEST" ]; then grep -vxF -- "$1" "$SMANIFEST" || true; fi; if [ "$2" = add ]; then printf '%s\n' "$1"; fi; } > "$tmp"
+  mv "$tmp" "$SMANIFEST"
+}
+
+# remove_link <path>: delete a link. A junction is removed with rmdir, which
+# never follows it; rm -rf through one could delete its target.
+remove_link() {
+  if [ "$WINDOWS" = 1 ]; then
+    MSYS2_ARG_CONV_EXCL="*" cmd /c rmdir "$(cygpath -w "$1")" >/dev/null
+  else
+    rm "$1"
+  fi
+}
+
+# copy_skill <name> <src> <dst>: make <dst> a fresh, recorded copy, keeping file
+# modes.
+copy_skill() {
+  skill_manifest_set "$1" add
+  if [ -n "$(link_target "$3")" ]; then remove_link "$3"; fi
+  mkdir -p "$3"
+  [ -f "$3/$MARKER" ] || : > "$3/$MARKER"
+  find "$3" -mindepth 1 -maxdepth 1 ! -name "$MARKER" -exec rm -rf {} +
+  cp -a "$2/." "$3/"
+}
+
+# place_skill <name> <src> <dst>: link, or copy and record it, per the mode.
+place_skill() {
+  if [ "$SKILL_COPY" = 1 ]; then
+    run copy_skill "$1" "$2" "$3"
+  else
+    run make_link "$2" "$3"
+    skill_manifest_set "$1" remove
+  fi
+}
+verb='link'; [ "$SKILL_COPY" = 1 ] && verb='copy'
 
 for dir in "$SRC_ROOT"/*/; do
   name=$(basename "$dir")
@@ -138,15 +219,39 @@ for dir in "$SRC_ROOT"/*/; do
   src="$SRC_ROOT/$name"
   dst="$DEST/$name"
 
+  if [ ! -e "$dst" ] || [ -L "$dst" ] || [ -n "$(link_target "$dst")" ]; then
+    skill_manifest_set "$name" remove
+  fi
+
   if [ ! -e "$dst" ] && [ ! -L "$dst" ]; then
-    echo "link     $name"
-    run make_link "$src" "$dst"
+    echo "$verb     $name"
+    place_skill "$name" "$src" "$dst"
     linked=$((linked + 1))
     continue
   fi
 
   if [ "$(link_target "$dst")" = "$(norm "$src")" ]; then
-    kept=$((kept + 1))
+    if [ "$SKILL_COPY" = 1 ]; then
+      echo "copy     $name (link to this repo switched to a copy)"
+      place_skill "$name" "$src" "$dst"
+      linked=$((linked + 1))
+    else
+      kept=$((kept + 1))
+    fi
+    continue
+  fi
+
+  if [ -z "$(link_target "$dst")" ] && [ -f "$dst/$MARKER" ] && skill_recorded "$name"; then
+    if [ "$SKILL_COPY" = 0 ]; then
+      echo "copy     $name is an installed copy, left as is (re-run with --copy to refresh it)"
+      copies=$((copies + 1))
+    elif [ "$(tree_hash "$dst")" = "$(tree_hash "$src")" ]; then
+      kept=$((kept + 1))
+    else
+      echo "refresh  $name (installed copy overwritten to match the source)"
+      place_skill "$name" "$src" "$dst"
+      linked=$((linked + 1))
+    fi
     continue
   fi
 
@@ -154,15 +259,19 @@ for dir in "$SRC_ROOT"/*/; do
     echo "replace  $name (old copy kept in $BACKUP/$name)"
     run mkdir -p "$BACKUP"
     run mv "$dst" "$BACKUP/$name"
-    run make_link "$src" "$dst"
+    place_skill "$name" "$src" "$dst"
     linked=$((linked + 1))
   else
-    echo "conflict $name: $dst exists and is not a link to this repo (use --force to back it up and replace it)"
+    echo "conflict $name: $dst exists and was not installed by this script (use --force to back it up and replace it)"
     conflicts=$((conflicts + 1))
   fi
 done
 
-echo "linked $linked, already linked $kept, conflicts $conflicts, into $DEST"
+if [ "$SKILL_COPY" = 1 ]; then
+  echo "copied $linked, already current $kept, conflicts $conflicts, into $DEST"
+else
+  echo "linked $linked, already linked $kept, copies left as is $copies, conflicts $conflicts, into $DEST"
+fi
 
 # --- agent types -------------------------------------------------------------
 
@@ -170,10 +279,6 @@ AGENTS_SRC="$REPO/agents"
 MANIFEST="$ADEST/.pstack-agents.manifest"
 ABACKUP="$ADEST/.pstack-backup-$(date +%s)"
 alinked=0 akept=0 aconflicts=0
-
-sha() {
-  if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1" | cut -d' ' -f1; else shasum -a 256 "$1" | cut -d' ' -f1; fi
-}
 
 # manifest_get <name> -> the checksum recorded when this script installed <name>.
 manifest_get() { if [ -f "$MANIFEST" ]; then awk -v n="$1" '$2 == n { print $1 }' "$MANIFEST"; fi; }
@@ -211,6 +316,13 @@ if [ -d "$AGENTS_SRC" ]; then
     if [ -L "$dst" ]; then
       if [ "$COPY" = 0 ] && [ "$(readlink "$dst")" = "$src" ]; then
         akept=$((akept + 1))
+        continue
+      fi
+      if [ "$SKILL_COPY" = 1 ] && [ "$(readlink "$dst")" = "$src" ]; then
+        echo "copy     agent $name (link to this repo switched to a copy)"
+        run rm -f "$dst"
+        place_agent "$name" "$src" "$dst"
+        alinked=$((alinked + 1))
         continue
       fi
     elif [ -f "$dst" ]; then
